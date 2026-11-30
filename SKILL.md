@@ -5,7 +5,7 @@ description: Add or update physical products in a Store-platform-core store thro
 
 # Store product entry
 
-> **Version:** matches the Pro release 3.2.0 source (store-platform-core commit `12b18d0`, branch `dev/server`, 2026-11-30). Release 3.2.0 was suggested, not yet published: the last published release on that date was 3.1.3. If the panel differs from this skill, the panel wins; report the difference.
+> **Skill version 1.1.0** (2026-11-30; changelog at the end). **Version:** matches the Pro release 3.2.0 source (store-platform-core commit `12b18d0`, branch `dev/server`, 2026-11-30). Release 3.2.0 was suggested, not yet published: the last published release on that date was 3.1.3. If the panel differs from this skill, the panel wins; report the difference.
 
 Enter physical products into a store on this platform the way the merchant would: through the control panel, screen by screen, field by field, in Arabic and English. Digital products have their own screens and are out of scope unless the merchant asks for them.
 
@@ -60,3 +60,8 @@ Write the report in the merchant's language (Arabic unless they wrote otherwise)
 - The open questions, once.
 
 Say clearly what you did not verify.
+
+## Changelog
+
+- **1.1.0** (2026-11-30): added `reference/sliders-banners.md` (home slider, super-design banners, offers strip, announcement bar, category banners, scheduling) and `reference/settings-tree.md` (every settings screen with merchant, restricted and owner-only classes). Scope rules: sliders, banners and settings only on the merchant's named change; forbidden without an explicit order: stopping a market, touching any customer, changing or deleting an existing product, closing the store for maintenance, purging live chat, disabling two-factor. Matched to the Pro release 3.2.0 source (`12b18d0`).
+- **1.0.0** (2026-11-30): first full product version. Price rule corrected: an unknown main price is never saved, because the panel stores an empty main price as 0.00. Added `reference/ui-tree.md`, `reference/fields.md` and `reference/rules.md`.
