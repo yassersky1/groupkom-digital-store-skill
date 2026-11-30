@@ -18,7 +18,7 @@ Read only the reference you need:
 1. Work only through the control panel of the store the merchant names. Never touch the database, server files, configuration or secret files, or another store.
 2. Change nothing outside products: no settings, payments, delivery, theme, footer, contact details, staff, customers or orders.
 3. Never invent facts. Names, prices, sizes, materials, origin, warranty or any health or medical claim come from the merchant or from the product's own data. A description you draft from what the merchant gave you is marked as a draft in your report.
-4. An unknown price stays empty. Do not type 0 to get past a check. Keep the form's default 0 only when the merchant says the product has no price (see `rules.md` §3).
+4. An unknown main price is never saved. The panel turns an empty main price into 0.00, which would sell the product for free, so ask the merchant first. Price 0 is only for a product the merchant says has no price. An empty price in another market is correct: it means "not sold there" (see `rules.md` §3).
 5. Never delete, unpublish or archive anything. Never edit an existing product unless the merchant names it.
 6. Sign-in may ask for a captcha, a two-factor code or a passkey. The merchant completes those steps. Never bypass, guess or store them. Never write a password, code or session value into a file, a note, the report or a URL.
 7. Stop and ask, in one message that lists every question, when: a price cannot be verified; a product matches an existing one (same name in either language and same main price); you cannot tell which pictures belong to products; a category, brand or option the merchant names does not exist (ask before creating it); or the panel contradicts this skill.
