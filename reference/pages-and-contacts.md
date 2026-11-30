@@ -1,17 +1,17 @@
 # Pages and contact details
 
-Checked against the code on 2026-11-30 (dev/server). `{locale}` is `ar` or `en`. Labels are the panel's text as «Arabic / English».
+Checked against the platform source `12b18d0` (dev/server, 2026-11-30), in code, not in a signed-in session. `{locale}` is `ar` or `en`. Labels are the panel's text as «Arabic / English».
 
 Two things share one idea: a page is a text page of the store, and contact details are the values that point customers to the store. Some contact details live on the **contact-us page**, some in the **social settings**, and some in the **design settings**. Read this file before you enter or change any of them.
 
-Rule: changing a page or a contact detail is allowed only when the merchant names the page or the field and the new value. Hiding a page is also a change. **Hiding «تواصل معنا» removes the contact page, the top-bar contact and the invoice's contact-us details at once**, so never hide it without an explicit order naming it.
+Rule: changing a page or a contact detail is allowed only when the merchant names the page or the field and the new value. Hiding a page is also a change. **Hiding «تواصل معنا» removes the contact page at once, and the contact-us values stop feeding the `super` top bar (when its own phone and e-mail fields are empty) and new invoices (which then fall back to the social WhatsApp and the sender address)**, so never hide it without an explicit order naming it. Invoices already issued keep their values.
 
 ## 1. Pages
 
 ### 1a. Pages list — `/{locale}/admin/pages`
 
 - Title «الصفحات / Pages». Button «صفحة جديدة / New page» → `/admin/pages/new`.
-- Columns: ID, المعرّف / Slug, العنوان / Title, الترتيب / Sort order, نشط / Active, الإجراءات / Actions. A system page shows «صفحة نظام / System page» next to its slug.
+- Columns: ID, «المعرّف (slug)», «العنوان (عربي)» (in English: "Title (English)"), الترتيب / Sort order, نشط / Active, الإجراءات / Actions. A system page shows «صفحة نظام / System page» next to its slug.
 - Per row: «إخفاء / Hide» (when published) or «نشر / Publish» (when hidden): acts at once, no confirmation. «تعديل الصفحة / Edit page». **«حذف / Delete»** appears only on pages that are not system pages, with the confirmation «تأكيد الحذف؟ لا يمكن التراجع.»
 - No search, filter, reorder or preview. Order: sort order first, then newest first.
 
@@ -21,7 +21,7 @@ Save: «حفظ / Save». Back: «رجوع / Back».
 
 | Panel label | Key | Required | Rules |
 |---|---|---|---|
-| المعرّف (slug) / Slug | `slug` | yes | lowercase letters, digits and hyphens; anything else becomes a hyphen; unique per store (a duplicate is refused with «تعذر الحفظ») |
+| المعرّف (slug) / Slug | `slug` | yes | lowercase letters, digits and hyphens only (the browser blocks anything else); up to 120 characters; unique per store (a duplicate is refused with «تعذر الحفظ») |
 | العنوان (عربي) / Title (Arabic) | `title_ar` | yes | up to 220 characters |
 | العنوان (إنجليزي) / Title (English) | `title_en` | yes | up to 220 characters |
 | المحتوى (عربي) / Content (Arabic) | `content_ar` | no | long text |
@@ -31,7 +31,7 @@ Save: «حفظ / Save». Back: «رجوع / Back».
 | الترتيب / Sort order | `sort_order` | no | number, default 0 |
 | نشط / Active | `is_active` | no | default on |
 
-Created pages are never system pages. Auto-translation from Arabic to English is on by default in the title; the content translation is off.
+The new-page form also has the «بيانات التواصل» contact block (§2). Created pages are never system pages. Auto-translation from Arabic to English is on by default in the title; the content translation is off.
 
 ### 1c. Edit page — `/{locale}/admin/pages/{id}`
 
@@ -54,7 +54,7 @@ Four pages exist from the start, marked as system pages:
 
 - They cannot be deleted (the server refuses) and cannot be renamed. Their title, content, meta, contact details, sort order and status stay editable.
 - Missing system pages are created again automatically when the admin or the storefront loads.
-- **Only `contact-us` has special code**: the contact page, the top-bar contact (super design), and the invoice's contact-us details. Hiding `contact-us` removes all three; the social links are not affected.
+- **Only `contact-us` has special code**: the contact page, the fallback for the top-bar contact (super design, used when the header's own phone and e-mail fields are empty), and the invoice's contact-us details. Hiding `contact-us` removes the page and those fallbacks; the social links are not affected. On the per-country editor the page is called «اتصل بنا» («بيانات صفحة «اتصل بنا» في {c}»).
 - The other three appear only in the footer's page links.
 
 ### 1e. Storefront
@@ -68,7 +68,7 @@ Four pages exist from the start, marked as system pages:
 
 - Footer column «صفحات المتجر / Store pages» (all designs): every published page, in sort order, labelled with the title for the reader's language. Duplicates are removed.
 - The `super` footer's pages column: up to 8 links.
-- The top bar of the `super` design: a link «فتح صفحة «تواصل معنا» / Open the “Contact us” page».
+- The top bar of the `super` design shows the phone and e-mail, not a page link. (The admin header settings have a link «فتح صفحة «تواصل معنا»» that opens the editor.)
 - The header menu does not list pages.
 - Mobile app: `/api/v1/pages` (list) and `/api/v1/pages/contact` (the contact page).
 
@@ -82,21 +82,21 @@ Each row says where the value is typed, its key, its limit, and every place it s
 | Contact-us e-mail: البريد / Email | `/admin/pages/{contact-us}` → «بيانات التواصل / Contact details» | `contact_email` (191) | top-bar e-mail (super only); the invoice's e-mail and «ISSUED BY» box; the contact page mail link; mobile contacts |
 | Contact-us WhatsApp: واتساب / WhatsApp | same block | `contact_whatsapp` (60) | top-bar phone (super only); the invoice phone (replaces the social WhatsApp when set); the contact page; mobile contacts |
 | Contact-us social handles: فيسبوك, إنستغرام, إكس, سناب شات, يوتيوب, تيك توك | same block | `contact_facebook_url` (255), `contact_instagram`, `contact_x`, `contact_snapchat`, `contact_youtube`, `contact_tiktok` (120) | the contact page only (and mobile). These are separate from the social settings, so the footer and the contact page can show different values |
-| Google map: خريطة جوجل (paste the embed code or the link from Share → Embed a map) | same block | `contact_map_embed_url` | the contact page as an iframe «موقعنا على الخريطة». Only `https://www.google.com/maps/embed…` is accepted; any other link shows as a plain link «الخريطة / Map» |
+| Google map: خريطة جوجل (paste the embed code or the link from Share → Embed a map) | same block | `contact_map_embed_url` | the contact page as an iframe «موقعنا على الخريطة». Only a Google embed link (`www.google.com`, `google.com` or `maps.google.com` with a path starting `/maps/embed`) shows as a map; any other link shows as a plain link «الخريطة / Map» |
 | Contact-us body text: المحتوى / Content | the contact-us page content | `content_ar`, `content_en` | the contact page body (mobile falls back to the other language) |
 | Page title | page form | `title_ar`, `title_en` (220) | the page heading; the footer link label |
-| Sender e-mail and name: «تعيين كمُرسِل / Use as sender» on the mailbox page; or the legacy «بريد الإرسال / From Email», «اسم المرسل / From Name» | mailbox page (R) | `email_from_email` (191), `email_from_name` | the From address of outgoing mail; the invoice e-mail fallback when the contact-us e-mail is empty |
+| Sender e-mail and name: «تعيين كمُرسِل / Use as sender» on the mailbox page; or the legacy «بريد المرسل / From email», «اسم المرسل / From Name» | mailbox page (R) | `email_from_email` (191), `email_from_name` | the From address of outgoing mail; the invoice e-mail fallback when the contact-us e-mail is empty |
 | Top-bar phone and e-mail (super design) | `/admin/settings/design/header`, top-bar group «رقم الهاتف / Phone number» (30), «البريد الإلكتروني / E-mail» (120), with the switches «إظهار رقم الهاتف» and «إظهار البريد الإلكتروني» and «إظهار الشريط العلوي» | `topbar_phone`, `topbar_email`, `show_phone`, `show_email`, `topbar_enabled` | the super header. A typed value that is not valid shows nothing |
 | Manager and staff WhatsApp: «هاتف المدير / Manager phone», «هواتف الموظفين (سطر لكل رقم)» | Messaging, WhatsApp (R for the key; the numbers are M) | `wa_manager_phone`, `wa_staff_phones` | not on the storefront: staff alerts for new orders and the admin login alert |
 
-Not found anywhere in the store: opening hours, a store address, a support phone, a store map. Do not invent them: ask the merchant to add them as a page content or report that they are not supported.
+Not found anywhere in the store as fields of their own: opening hours, a store address, a support phone (the map is the contact-us field above). Do not invent them: ask the merchant to add them as a page content or report that they are not supported.
 
 ## 3. Per-country contacts (when the store sells in 2 or more countries)
 
 - **Two switches, one per part**, each labelled «وسائل خاصة بهذه الدولة / This country has its own contacts»:
   - social links: on the social settings page, under the country picker;
   - contact-us details: on the contact-us editor, under the country picker.
-- The picker shows only when the store serves two or more countries. A single-country store has no picker and uses the general values.
+- The picker shows only when the store serves two or more countries and its database has the per-country table (stores on release 3.1.3 or older do not have it). A single-country store has no picker and uses the general values.
 - **Switch off:** the country shows the general values. What was typed for that country is kept and shows again when the switch is turned on. The form says «ما يظهر في {c} الآن (الوسائل العامة)».
 - **Switch on:** the country shows only its own values. **An empty field is hidden there, with no fallback** to the general value. The form says «الحقل الفارغ لا يظهر في {c}، ولا تُستعمل مكانه القيمة العامة».
 - The country is the request's country (or the country the visitor's location gives), else the main country.

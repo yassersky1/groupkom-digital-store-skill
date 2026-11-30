@@ -1,6 +1,6 @@
 # Rules for product entry
 
-Checked against the code on 2026-11-30 (dev/server). Field keys in `code font` are the names the save API uses; `fields.md` maps them to the panel labels.
+Checked against the platform source `12b18d0` (dev/server, 2026-11-30), in code, not in a signed-in session. Field keys in `code font` are the names the save API uses; `fields.md` maps them to the panel labels.
 
 ## 1. Pictures
 
@@ -17,9 +17,9 @@ Checked against the code on 2026-11-30 (dev/server). Field keys in `code font` a
 
 ## 2. Videos
 
-- MP4 with an H.264 video stream. Maximum 15 seconds, 30 MiB, 5 per product, width and height up to 4096 px.
+- MP4 with an H.264 video stream. Maximum 15 seconds, 30 MiB, 5 per product, width and height up to 4096 px and 12 megapixels. The panel recommends 4:5 at 1080 × 1350.
 - The server removes the audio, so the stored video is silent.
-- The host needs ffmpeg and ffprobe. If it does not, the upload is refused.
+- If the store's server cannot process video, the upload is refused: report it.
 - Videos are optional. Do not add one the merchant did not give you.
 
 ## 3. Prices and markets
@@ -42,9 +42,9 @@ Checked against the code on 2026-11-30 (dev/server). Field keys in `code font` a
 4. If no official rate can be obtained for a date, leave that market's price empty and ask. Do not use another site's rate without the merchant's agreement.
 5. Report for each converted price: the currency, the rate used, the date and the source address.
 
-**Platform suggestion.** The panel's "suggest a price" button uses the ratio of the product's existing market prices, not a central bank rate. It never saves by itself. Do not use it as the central bank rule. It may be used only as a cross-check, and only with the merchant's agreement.
+**Platform suggestion.** The panel's «اقترح سعرًا» button uses the median ratio between this product's prices in that country and its main price; when the product has none, the ratio of other products of the same category (the panel then says «محسوب من أسعارك في {country} لمنتجات نفس التصنيف.»). When it cannot compute, it shows a reason instead. It is not a central bank rate. It never saves by itself. Do not use it as the central bank rule. It may be used only as a cross-check, and only with the merchant's agreement.
 
-**Discounts.** The product has no sale-price field. Offers and discounts live on the discounts screen. Create one only when the merchant asks for it.
+**Discounts.** The product has no sale-price field. Offers live on the discounts screen (`offers-and-coupons.md`): a percentage offer applies in every country, a fixed-amount offer only in the main country. Create one only when the merchant asks for it.
 
 ## 4. Versions (specifications, «المواصفات»)
 
@@ -61,7 +61,7 @@ Checked against the code on 2026-11-30 (dev/server). Field keys in `code font` a
   - `multiple`: several choices, with a minimum and a maximum;
   - `quantity_mix`: quantities across choices that add up to a total (a fixed total, or one total per specification value, e.g. 10 roses or 20 roses);
   - `text`: a note from the customer, maximum 1 to 500 characters (default 200).
-- Limits: 40 groups per product; 30 groups per request; 60 choices per group; a name at most 160 characters; at most 10 templates per product; a template name at most 200 characters; quantity 1 to 1000.
+- Limits: 40 groups per product; 30 groups per request; 60 choices per group; a name at most 160 characters (groups, choices and templates); at most 10 templates per product; at most 200 templates per store; quantity 1 to 1000.
 - A choice needs a price change, 0 or more, with at most two decimals (format `^\d{1,8}(\.\d{1,2})?$`). Negative price changes are refused.
 - Names: both languages for every group and every choice.
 - Linked product: a choice can point to another product of the same store. In this version it does not reduce that product's stock.
@@ -86,11 +86,11 @@ Checked against the code on 2026-11-30 (dev/server). Field keys in `code font` a
   | I | ENGLISH DESCRIPTION | yes |
   | J | ARABIC DESCRIPTION | yes |
 
-- Per row: CATEGORY and PRICE are required. A name is required in at least one language (the form requires both, so fill both).
-- Category matching is by name and can be fuzzy. Use exact category names and read the preview warnings (`category_approximate`).
+- Per row: PRICE is required. CATEGORY may be empty when a default category is chosen on the import screen; without either the row fails with `category_not_found`. A name is required in at least one language (the form requires both, so fill both).
+- Category matching is by name and can match a part of a name. Use exact category names and read the preview warnings (`category_approximate`).
 - A missing category can be created automatically under the first section, but only when the import asks for it.
 - The import does not bring stock, pictures, brand, versions, options, SEO fields, market prices or videos.
-- **Imported products get stock 0, so they stay hidden until stock is entered.** Add stock afterwards, in the form or in the inventory screen.
+- **Imported products are created active with stock 0, so they stay hidden until stock is entered** (their «hide when out of stock» switch is on). Add stock afterwards in each product's form; the inventory screen is read-only.
 - Preview is read-only. Commit is all or nothing: one bad row or file error writes nothing.
 - Duplicates are detected by barcode, or by the same name pair in the same category. Fix the file, do not force it.
 - Avoid rows whose CATEGORY cell repeats a header word (`no`, `category`, `barcode`, `name`, `price`, `description`, `english`, `arabic`): the import skips them silently.
@@ -98,7 +98,7 @@ Checked against the code on 2026-11-30 (dev/server). Field keys in `code font` a
 
 ## 7. Visibility and stock
 
-- A product is visible when it is published (its switch is on) and either has stock or its «hide when out of stock» switch is off.
+- A product is visible when it is published (its switch is on) and either has stock or its «hide when out of stock» switch is off. In the main country its «متاح» tick (country grid) must also be on; in another market it needs a price there and its «متاح» tick on.
 - The «hide when out of stock» switch defaults to on for new products, so a product with no stock stays hidden.
 - With versions, stock is the sum of the version stock.
 - The category and the section of the product must be active as well.
@@ -119,7 +119,8 @@ When a save fails, the panel names the field or the error. Fix that field and sa
 - `section_not_found`, `category_not_found`, `brand_not_found`, `not_found`: a choice is missing or was deleted. Reload the form.
 - `video_too_many`: more than 5 videos.
 - `video_schema_required`, `stock_visibility_schema_required`: the server is missing a database update. Report it to the merchant; do not work around it.
-- `invalid_country_price`: a market price is negative or too large.
+- `invalid_country_price` (product form) or `invalid_value` (country grid): a market price is negative or too large, or a quantity is not a whole number.
+- Picture codes (`unsupported_format`, `too_large_bytes`, `animated` and others): see `fields.md` §9.
 - `save_failed`: the database refused the save and nothing was written. Report it with the field values you typed.
 
 ## 10. Storefront check
@@ -132,4 +133,5 @@ When a save fails, the panel names the field or the error. Fix that field and sa
   - the versions and the options, if any;
   - that the product appears in its category when it is published and has stock.
 - Check each market with the country switch. A product with no price in a market must not appear there, and that is correct.
+- The storefront and the browser can keep an old page or script for a while; reload hard (or open a private window) before reporting that a change did not appear (`operating-the-panel.md` §9).
 - If the storefront name is empty in one language, the other language is shown. Do not rely on that: fill both.
