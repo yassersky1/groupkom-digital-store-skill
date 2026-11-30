@@ -5,6 +5,8 @@ description: Add or update physical products in a Store-platform-core store thro
 
 # Store product entry
 
+> **Version:** matches the Pro release 3.2.0 source (store-platform-core commit `12b18d0`, branch `dev/server`, 2026-11-30). Release 3.2.0 was suggested, not yet published: the last published release on that date was 3.1.3. If the panel differs from this skill, the panel wins; report the difference.
+
 Enter physical products into a store on this platform the way the merchant would: through the control panel, screen by screen, field by field, in Arabic and English. Digital products have their own screens and are out of scope unless the merchant asks for them.
 
 Read only the reference you need:
