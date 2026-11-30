@@ -1,6 +1,6 @@
 # Dashboard, reports and the AI tools
 
-Checked against the platform source `12b18d0` (dev/server, 2026-11-30), in code, not in a signed-in session. Labels are «Arabic / English». Classes as in `settings-tree.md`.
+Checked for skill 2.1.0 against the platform source of release NEXT-RELEASE, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). Labels are «Arabic / English». Classes as in `settings-tree.md`.
 
 ## 1. Dashboard — `/{locale}/admin`
 
@@ -28,6 +28,18 @@ Title «المساعد الذكي», tabs «الإعدادات» and «الإح�
 
 Store information must come from the merchant (rule 5 of SKILL.md: never invent policies, delivery times or warranties). The agent may draft entries from what the merchant wrote and show them before saving.
 
+## 2b. [since NEXT-RELEASE] Store information per country (stores serving two or more countries)
+
+In the «معلومات المتجر» card a picker «الدولة / Country»: «عام / General» plus each served country (main marked «الرئيسية»), with the line ««عام»: المعلومات التي يجيب منها المساعد عملاء كل دولة لم تُفعَّل لها معلومات خاصة.» and, when some have their own, «دول لها معلومات خاصة: {names}.». Shown only while two or more countries are served and the database has the update (otherwise «معلومات المتجر لكل دولة تحتاج تحديث قاعدة البيانات. تعمل المعلومات العامة كالمعتاد.»). «عام» is the usual page.
+
+- `?country=KW` shows the picker, the line «الاتصال بمزوّد الذكاء الاصطناعي وأسلوب الرد وباقي الإعدادات واحدة في كل الدول؛ عدّلها من «عام».» («العودة إلى «عام»»), and one card «معلومات المتجر في {c}» / "Store information in {c}".
+- Switch «معلومات خاصة بهذه الدولة» / "This country has its own store information" (default off). Off: the assistant answers that country's customers from the general entries, listed read-only under «ما يجيب منه المساعد عملاء {c} الآن (المعلومات العامة):». On: only that country's entries, never mixed with the general ones; an empty list makes the assistant say the store has not given that information («القائمة فارغة: سيقول المساعد لعملاء {c} إن المتجر لم يذكر هذه المعلومة.»). Switching off keeps what was written.
+- **First switch-on** with an empty list asks «كيف تريد أن تبدأ معلومات {c}؟»: «ابدأ بنسخة من المعلومات العامة (N)» / "Start from a copy of the general entries (N)" (copies the general entries into the form as independent rows; editing them never changes the general list) or «ابدأ بقائمة فارغة» / "Start empty". Both only fill the form: nothing is saved until «حفظ»; a save without a choice is refused («اختر أولاً: نسخة من المعلومات العامة أو قائمة فارغة.»).
+- Same editor and limits as the general list (up to 60 entries, «الموضوع» 160, «المعلومة» 4000, `[[blanks]]` filled before saving); the ready examples here add entries to that country's list only. The instructions field «كيف يتحدث المساعد» stays one for every country: do not put a country's facts there.
+- Notices: «تم حفظ معلومات هذه الدولة.»; «حُفظت النسخة التي أرسلتها. ما عدّلته أثناء الحفظ لم يُحفظ بعد: اضغط «حفظ» مرة أخرى.». **Revision conflict** (`knowledge_stale`): «حفظ شخص آخر معلومات هذه الدولة بعد أن فتحت الصفحة، فلم يُحفظ شيء. تعديلاتك ما زالت هنا: انسخها، ثم أعد تحميل الصفحة وأضفها.»: nothing was saved and the edits stay on screen; tell the merchant, do not reload over them. Other errors: «كل معلومة تحتاج عنواناً ونصاً (العنوان حتى 160 حرفاً والنص حتى 4000)، وحتى 60 بنداً.», «بقيت فراغات [[...]] لم تُملأ في البنود. املأها ثم احفظ.», «هذه الدولة لم تعد من دول البيع في المتجر.», «المتجر يبيع في دولة واحدة الآن؛ المعلومات العامة هي المستعملة.».
+- The customer's country is the storefront's country of the chat (else the main country); text the customer types never selects a country. The mobile app's chats are answered for the main country.
+- **Class: R**, like every AI setting; switching a country's own information on or off, and its first start, change what the assistant tells that country's customers.
+
 ## 3. Merchant assistant («المساعد» in the top bar)
 
 Shown with the AI licence while the store is open. Panel «مساعد المتجر», box «اسأل عن المبيعات أو الطلبات أو المخزون…», «إرسال», «مسح المحادثة», usage «{used} من {cap} رسالة هذه الساعة». Messages up to 2000 characters. Every message is a paid provider request.
@@ -39,6 +51,8 @@ Shown with the AI licence while the store is open. Panel «مساعد المتج
 ## 4. AI insights — `/{locale}/admin/ai-insights`
 
 Read only, no provider cost. Title «إحصاءات المساعد الذكي». Periods «اليوم», «آخر 7 أيام», «آخر 30 يوماً». Conversations, replies, hand-offs, errors, speed, tools used, daily trend, and the unanswered questions («أسئلة لم يجب عنها»; stored without the customer's identity, kept 30 days). Per question: «أضف إلى معلومات المتجر» (prefills an entry on the settings tab; R, saving it changes the assistant), «فتح المحادثة», «تجاهل» (R, no confirmation).
+
+[since NEXT-RELEASE] In a multi-country store a question shows **once per store-information list**, each card with its own add and dismiss: «الدولة / Country» (the countries it was asked in; «غير معروفة» / "Unknown" for questions without a country, which belong to General) and «تُضاف الإجابة إلى / Answer goes to»: «معلومات {c}» for a country whose own list is on, else «المعلومات العامة». The add button is then «أضفها إلى معلومات {c}» / "Add to the information for {c}" (opens that country's card) or «أضف إلى معلومات المتجر» (General). Saving the entry with an answer removes the question from that list only.
 
 ## 5. Writing and translation helpers
 

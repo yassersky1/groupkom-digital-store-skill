@@ -1,6 +1,6 @@
 # Rules for product entry
 
-Checked against the platform source `12b18d0` (dev/server, 2026-11-30), in code, not in a signed-in session. Field keys in `code font` are the names the save API uses; `fields.md` maps them to the panel labels.
+Checked against the platform source `12b18d0` (dev/server, 2026-11-30), in code, not in a signed-in session; the discounts line in §3 also against release NEXT-RELEASE. Field keys in `code font` are the names the save API uses; `fields.md` maps them to the panel labels.
 
 ## 1. Pictures
 
@@ -33,18 +33,14 @@ Checked against the platform source `12b18d0` (dev/server, 2026-11-30), in code,
 
 **Other markets.**
 - An empty market price means "not sold there". The product is hidden in that market. The platform does not copy the main price into it.
-- The merchant's rule: when a price for another currency is not given, compute it from the central bank rate of that market's currency, and type the result into that market's price field. The platform does not store the rate or the formula. Keep the source for the report.
+- **An agent never converts prices on its own.** If the merchant gave no price for a market, leave that market's price empty (empty = not sold there; typing a price makes the product saleable there) and ask for it in the one-message question list (SKILL.md rule 8).
+- Only when the merchant explicitly approves a conversion policy for named markets (the rate source and the rounding) may the agent calculate those prices. It then reports, for each price, the rate, its source and its date. The platform stores two decimals only, so KWD, BHD, OMR, JOD, TND, IQD and LYD values lose their third decimal: say so.
 
-**Calculation.**
-1. Take the official middle rates of both currencies published by the central bank of the relevant country (or the same central bank's cross rate) for the same date. Both rates must be quoted per the same unit (for example per 1 USD).
-2. target price = main price × (target rate ÷ main rate).
-3. Round to two decimals (round half up). The platform cannot store a third decimal, so KWD, BHD, OMR, JOD, TND, IQD and LYD values are also rounded to 0.01. Say so in the report.
-4. If no official rate can be obtained for a date, leave that market's price empty and ask. Do not use another site's rate without the merchant's agreement.
-5. Report for each converted price: the currency, the rate used, the date and the source address.
+**Platform suggestion.** The panel's «اقترح سعرًا» button uses the median ratio between this product's prices in that country and its main price; when the product has none, the ratio of other products of the same category (the panel then says «محسوب من أسعارك في {country} لمنتجات نفس التصنيف.»). When it cannot compute, it shows a reason instead. It never saves by itself. Use it only as the panel offers it, and only with the merchant confirming each suggested price before saving.
 
-**Platform suggestion.** The panel's «اقترح سعرًا» button uses the median ratio between this product's prices in that country and its main price; when the product has none, the ratio of other products of the same category (the panel then says «محسوب من أسعارك في {country} لمنتجات نفس التصنيف.»). When it cannot compute, it shows a reason instead. It is not a central bank rate. It never saves by itself. Do not use it as the central bank rule. It may be used only as a cross-check, and only with the merchant's agreement.
-
-**Discounts.** The product has no sale-price field. Offers live on the discounts screen (`offers-and-coupons.md`): a percentage offer applies in every country, a fixed-amount offer only in the main country. Create one only when the merchant asks for it.
+**Discounts.** The product has no sale-price field. Offers live on the discounts screen (`offers-and-coupons.md`). Create one only when the merchant asks for it.
+- [since NEXT-RELEASE] A percentage offer applies in every country it runs in, a fixed-amount offer only in the countries where an amount is typed for it (`offers-and-coupons.md` §1).
+- Before NEXT-RELEASE: a percentage offer applies in every country, a fixed-amount offer only in the main country.
 
 ## 4. Versions (specifications, «المواصفات»)
 

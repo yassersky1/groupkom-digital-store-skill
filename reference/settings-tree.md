@@ -1,6 +1,6 @@
 # Settings tree
 
-Checked against the platform source `12b18d0` (dev/server, 2026-11-30), in code, not in a signed-in session. `{locale}` is `ar` or `en`. Labels are the panel's text as «Arabic | English».
+Checked for skill 2.1.0 against the platform source of release NEXT-RELEASE, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). `{locale}` is `ar` or `en`. Labels are the panel's text as «Arabic | English».
 
 Each field and button has a class:
 
@@ -46,8 +46,10 @@ Title: إعدادات المتجر / Store settings.
 |---|---|---|---|
 | اسم المتجر (عربي) / Store name (Arabic) | `site_name_ar` | M | yes |
 | اسم المتجر (إنجليزي) / Store name (English) | `site_name_en` | M | yes |
-| أيقونة المتجر / Store icon | `site_icon` | M | no (image file, up to 10 MB; this is the logo the storefront header uses and the browser-tab icon; no recommended frame is given) |
+| أيقونة المتجر / Store icon | `site_icon` | M | no (image file, up to 10 MB; this is the logo the storefront header uses; no recommended frame is given) |
 | المنطقة الزمنية للمتجر / Store time zone | `store_timezone` | M | yes (default Asia/Riyadh; needs a database update) |
+
+- [since 3.2.0] «أيقونة المتجر» is also the browser-tab icon.
 
 **Home sections order** — heading «واجهة المتجر / Storefront sections» (M): drag, or «تحريك لأعلى / Move up» and «تحريك لأسفل / Move down». Each row has a «ظاهر / Published» switch: العلامات / Brands, العروض / Offers, المميزة / Featured, الأحدث / Latest, أقسام المتجر / Store sections. The digital row is fixed and links to the digital card. **Under the `super` design, once its home builder has been saved, this order no longer changes the home page**: use the builder (`sliders-banners.md` §3).
 
@@ -58,11 +60,28 @@ Title: إعدادات المتجر / Store settings.
 - رابط (اختياري) / Link (optional): a site path or an http(s) address, up to 500 characters
 - سرعة حركة شريط الأخبار / Announcement speed: 20 to 160 px per second, default 60; presets بطيئة / Slow, عادية / Normal, سريعة / Fast
 - The bar's colours are set on the visual identity page. Under the super design, the offers strip replaces this bar (`sliders-banners.md` §4).
+- [since NEXT-RELEASE] Per country (§2b): with two or more countries served, the panel has the country picker; `?country=KW` shows only that country's card «شريط الإعلان في {c}» / "Announcement bar in {c}" with the same fields and its own «حفظ». Colours stay one for every country («ألوان الشريط من الهوية البصرية، وهي واحدة في كل الدول.»). Errors: «اكتب نص الإعلان، أو أطفئ الشريط لهذه الدولة.», «رابط الإعلان يجب أن يكون مسارًا في المتجر أو رابطًا يبدأ بـ http(s).».
 
 **Product suggestions** — «اقتراحات المنتجات / Product suggestions» (M), save «حفظ الاقتراحات / Save suggestions» (needs a database update):
 - «عملاء اشتروا أيضاً» في صفحة المنتج / "Customers also bought" on the product page
 - «بدائل متوفرة» عند نفاد المنتج / "Available alternatives" when sold out
 - اقتراحات في صفحة السلة / Suggestions on the cart page
+
+## 2b. [since NEXT-RELEASE] Per-country texts (stores serving two or more countries)
+
+The text the merchant types can differ per country on four screens: the announcement bar (§2), the `super` offers strip (`/admin/settings/design/header`), the `super` footer details and link columns (`/admin/settings/design/footer`) (`design.md` §4, §7), and the contact-us page title and text (`pages-and-contacts.md` §3b). No new page or sidebar entry.
+
+- **Picker** «الدولة / Country»: «عام / General» plus each served country (the main one marked «الرئيسية / main»). Shown only while two or more countries are served and the database has the update; otherwise the screen is exactly the general one (a store whose database lacks it shows «النص الخاص بكل دولة يحتاج تحديث قاعدة البيانات. يعمل النص العام كالمعتاد.»). «عام» is the general form, with the line ««عام»: النص الذي يظهر في كل دولة لم يُفعَّل لها نص خاص.».
+- **A country's card** (heading «{part} في {c}», e.g. «شريط العروض في الكويت»): the switch «نص خاص بهذه الدولة / This country has its own text» (default off, also for a newly added country) and a status line: «يرى المتسوّق في {c} الآن النص العام للمتجر (أدناه).» (off) or «يرى المتسوّق في {c} النص المكتوب هنا فقط.» (on).
+  - Off: the general text is shown read-only under «ما يظهر في {c} الآن (النص العام):». Switching off keeps what was typed for the country.
+  - On: the same fields as the general form. «الحقل الفارغ يبقى فارغًا في {c}، ولا يُستعمل مكانه النص العام.» There is no per-field fallback.
+- **Starting values.** A country with nothing saved starts with every content field empty (texts, links, lists, pictures, dates; the announcement text and link; the page title and body), never the general text. Look-and-feel choices start as the general ones (strip source and motion, seconds, payment marks, social icons, the announcement's on/off and speed).
+- **«ابدأ من النص العام» / "Start from the general text"** fills the fields with the general text in the browser only («لا يُحفظ شيء حتى تضغط «حفظ».»), with «تراجع / Undo». Use it only when the merchant wants the general text as a base, then change what differs (for example "200 QAR" → "20 KWD").
+- **Save** «حفظ» on the card; notice «تم حفظ النص لهذه الدولة.». Errors: «هذه الدولة لم تعد من دول البيع في المتجر.», «المتجر يبيع في دولة واحدة الآن؛ النص العام هو المستعمل.», «هذا النص واحد في كل الدول.», «إحدى القيم غير صالحة. راجع الحقل ثم احفظ.», «النص أطول من المسموح.». `super` cards need the paid Pro plan: «هذا التصميم يتطلب الباقة الاحترافية المدفوعة، لذلك لا يمكن حفظ نصوصه الآن.».
+- **Which country a visitor gets**: the storefront's country, else the main country. The mobile app and the older storefront pages show the main country's text.
+- **Not per country**: the `super` top bar and menu («الشريط العلوي والقائمة واحدة في كل الدول؛ عدّلهما من «عام».»), store name and logo, announcement colours, the contact page meta fields, other pages, the copyright line.
+- **A country that cannot be edited now**: the page shows only «لا يمكن تعديل هذه الدولة الآن: …» and «افتح «عام»», no form (`pages-and-contacts.md` §3).
+- **Class**: the texts of a country are M when the merchant names the country, the field and the value. Switching a country's own text on or off is **R** (it changes what that country's customers see), as for the per-country contacts.
 
 ## 3. Visual identity — `/{locale}/admin/settings/branding`
 
@@ -87,7 +106,7 @@ Title «علامة الفاتورة / Invoice branding». Save: «حفظ الت�
 
 ## 5. Social links — `/{locale}/admin/settings/social`
 
-Title «التواصل / Social links». Shown with a country picker only when two or more countries are served and the database has the per-country table: «عام / General» (the links for countries without their own contacts), or one country.
+Title «التواصل / Social links». [since 3.2.0] Shown with a country picker only when two or more countries are served and the database has the per-country table: «عام / General» (the links for countries without their own contacts), or one country.
 
 **General form** — save «حفظ / Save» (M, all optional, no maximum on this form):
 | Panel label | Key | Limit |
@@ -100,7 +119,7 @@ Title «التواصل / Social links». Shown with a country picker only when t
 | يوتيوب / YouTube | `social_youtube` | 120 |
 | تيك توك / TikTok | `social_tiktok` | 120 |
 
-**Per-country form** — when a country is picked: the same fields for that country, with «حفظ / Save». An empty field is hidden in that country. Its own switch makes the country use its own contacts instead of the general ones.
+[since 3.2.0] **Per-country form** — when a country is picked: the same fields for that country, with «حفظ / Save». An empty field is hidden in that country. Its own switch makes the country use its own contacts instead of the general ones.
 
 ## 6. Allowed countries — `/{locale}/admin/settings/countries`
 
@@ -134,6 +153,7 @@ Title «تسجيل العملاء ودخولهم / Customer sign-up and sign-in�
 Sections: home, header, footer, product, catalog, cart. Only the super design has groups here. Other designs show «لا توجد إعدادات في هذا القسم لتصميم متجرك الحالي». Each group has its own «حفظ / Save» and is disabled unless the store is on Pro.
 
 - home and header: see `sliders-banners.md` §3 and §4.
+- [since NEXT-RELEASE] With two or more countries served, home and header have a country picker: header for the offers strip only (§2b), home for the country's own home page (`sliders-banners.md` §3e); footer for the footer details and link columns (§2b).
 - catalog: category banners (`sliders-banners.md` §4).
 - footer: the footer fields (13 fields plus links). **No copyright field exists: the line is fixed platform text.**
 - product, cart: the product page, offer, reviews, product card and cart fields.
@@ -143,7 +163,7 @@ Every group and field is listed in `design.md` §3–§6.
 ## 9. Payments — `/{locale}/admin/payments` (mixed; full detail in `payments.md`)
 
 - **Options** (save «حفظ الخيارات / Save options»):
-  - M, but these change checkout for customers, so change them only when the merchant names the method: تحويل بنكي / Bank transfer, الدفع عند الاستلام / Cash on delivery, الاستلام من المتجر / Store pickup, الدفع الإلكتروني (مفتاح عام لكل المتجر) / Online payment (store-wide switch), كوبونات الخصم / Discount coupons, المحافظ / Wallets, PayPal.
+  - R (they change checkout for customers; SKILL.md rule 3, `payments.md`): تحويل بنكي / Bank transfer, الدفع عند الاستلام / Cash on delivery, الاستلام من المتجر / Store pickup, الدفع الإلكتروني (مفتاح عام لكل المتجر) / Online payment (store-wide switch), كوبونات الخصم / Discount coupons, المحافظ / Wallets, PayPal.
   - العملة / Currency (`currency_name`, M)
   - مزود البوابة / Gateway provider (store-wide mode only, M)
 - **Bank** (save «حفظ البنك / Save bank», M): اسم البنك / Bank name, رقم الآيبان / IBAN, هاتف البنك / Bank phone.
@@ -162,6 +182,7 @@ Cities, areas and fees. Not a settings screen, but the merchant may change them 
 
 - `/{locale}/admin/licence` redirects to `/admin/updates`.
 - The licence card: reading the plan and state is allowed; «تحديث الحالة / Refresh status» is R (harmless); choosing a plan, checkout, sending a transfer receipt and cancelling a licence order are O. Detail: `staff-licence-security.md` §3.
+- [since NEXT-RELEASE] The About page also shows the release notes («ملاحظات الإصدار», «ما الجديد في الإصدار X») and the store management skill card (read only; `staff-licence-security.md` §2, §2b).
 - «التحقق من التحديثات / Check for updates» (R, harmless: it only reads) and «تحديث الآن / Update now» (O). Update now asks «تأكيد تطبيق التحديث الموقّع على هذا التثبيت؟» and is disabled unless the update is ready.
 - Release control (prepare, publish, promote, dev prepare, dev publish) is O; it appears only on the platform's own development install. Promote asks «اختبرت هذا الإصدار على كاردكوم وأوافق على إتاحته لجميع التثبيتات المستقرة المؤهلة». Never press these.
 
@@ -204,14 +225,16 @@ Forbidden unless the merchant gives an explicit order in the same message, namin
 3. Closing the store for maintenance («إغلاق المتجر للصيانة»): no confirmation, and new orders pause.
 4. Purging live chat («مسح الكل»): no confirmation, and every conversation is deleted.
 5. Disabling two-factor sign-in: no confirmation dialog.
-8. Any action listed as DANGER or outward-facing in another reference (orders, offers, delivery, digital codes, messaging, payments).
 6. Removing the invoice logo (tick box, applied at Save).
 7. Removing a store country with its «×» chip. It changes only the list, but the merchant should still decide it.
+8. [since 3.2.0] Switching a country's own contacts on or off (`pages-and-contacts.md` §3).
+9. [since NEXT-RELEASE] Switching a country's own texts (§2b), home page or slider (`sliders-banners.md` §3e) or assistant's store information (`ai-and-reports.md` §2b) on or off, or starting it.
+10. Any action listed as DANGER or outward-facing in another reference (orders, offers, delivery, digital codes, messaging, payments).
 
 ## 20. Rules for settings changes
 
 1. Change only the M fields the merchant names, to the values they give. If the request is vague, ask.
-2. Change an R item only on the merchant's explicit order, and never an O item. Never type a secret, a password or a code: ask the merchant to type it in the panel.
+2. Change an R item only on the merchant's explicit order, and never an O item. Never type an authentication secret (password, verification code, key, token) or a digital inventory code: ask the merchant to type it in the panel. A coupon code is a public identifier, not a secret.
 3. Never do an action from §19 unless the merchant gives an explicit order in that message. Silence, a general request to finish the job, or a similar action on another item is not an order.
 4. Confirm the exact value back to the merchant before saving, unless they gave it word for word.
 5. After saving, reload the screen and check the value, then check the storefront if the setting shows there.

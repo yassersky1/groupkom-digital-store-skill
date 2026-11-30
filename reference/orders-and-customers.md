@@ -23,6 +23,7 @@ Blocks:
 2. «الدفع / Payment»: method and provider, «الحالة», «حالة التوصيل» (`pending` or `delivered`, not translated).
 3. «التوصيل / Delivery» (or «المنتج» for a digital order): city — area, address, building and unit; or «استلام من المتجر», «رقمي (بدون شحن)», «لا يوجد توصيل»; «رسوم التوصيل».
 4. «الإجمالي / Total»: «المجموع الفرعي», «الخصم», delivery fee, total with currency and country, date, «ملاحظات» (the customer's checkout note, read-only, up to 500 characters).
+   - [since NEXT-RELEASE] An order placed with a coupon shows «خصم الكوبون (CODE)» / "Coupon discount (CODE)" in place of «الخصم»; the invoice (HTML, PDF, e-mail) and the WhatsApp texts carry the same line.
 5. «البنود / Items»: product with its version and chosen options, «الكمية», «سعر الوحدة», «المجموع».
 6. «أكواد رقمية (عداد فقط)» for orders with digital cards: counts «محجوز» / «مُسلَّم», never the codes.
 
@@ -57,6 +58,8 @@ Any status can be set from any other; there is no order of steps and no confirma
 
 Messages after a change: «تم تحديث الحالة.» or «تعذر تحديث الحالة.». A failed e-mail or WhatsApp does not undo the status.
 
+[since NEXT-RELEASE] **Coupon uses.** A coupon's use is counted when the order is placed. It is given back when an order that was never paid is set to «ملغي» or «فشل», or deleted. An order that was ever paid («مدفوع», «قيد المعالجة», «تم التسليم», or paid online) keeps its use whatever happens later. Reopening a cancelled or failed order always works and takes the use back, even when that passes the coupon's total or per-customer limit; the order page then shows «تنبيه: تجاوز الكوبون CODE حدّ استخدامه بإعادة فتح هذا الطلب. يبقى للطلب الخصم الذي مُنح له، ولا يستطيع أي عميل تجاوز الحد عند الدفع.» (report it to the merchant; nothing to fix). The e-mails and messages of a status change are the same as above.
+
 **Bank transfer.** The panel does not show the customer's transfer receipt. Never set an order to «مدفوع» because a customer says they paid: the merchant checks the bank and gives the order.
 
 ## 4. Invoices
@@ -85,6 +88,9 @@ Not in the panel: editing, blocking or messaging a customer from this screen. Bl
 ## 7. Online now — `/{locale}/admin/online`
 
 Read only. «المتواجدون الآن»: visitors of the last 15 minutes, «إجمالي», «أعضاء», «زوار», and per row type, name, e-mail, phone, IP, current page, last seen. Refreshes itself every 30 seconds. Needs the analytics feature («هذه الميزة غير متاحة لهذه الخطة.» otherwise). Personal data: summarise counts, do not copy rows.
+
+- [since NEXT-RELEASE] The page records visitors on installed stores. On releases before NEXT-RELEASE the «المتواجدون الآن» page may stay empty on an installed store even with visitors: report it, it is not a store setting.
+- [since NEXT-RELEASE] «الصفحة الحالية» shows the page path only (nothing after `?`). The list holds visitors seen in the last two hours on the server and at most 10,000 of them; on a very busy store or during a flood a new visitor may not be listed until older rows leave. Nothing to fix; report it if the merchant asks why a visitor is missing.
 
 ## 8. Error texts
 

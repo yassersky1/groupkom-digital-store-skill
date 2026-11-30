@@ -9,12 +9,16 @@ Read this once before the first task in a session. It applies to every screen.
 - Admin sign-in: `/{locale}/admin-login`, title «دخول الإدارة / Admin sign in». Fields «اسم المستخدم», «كلمة المرور», then a captcha; button «دخول / Sign in».
 - Captcha: either a Cloudflare check or a picture code «رمز التحقق» with «رمز جديد / New code» (5 characters, valid 10 minutes, one try per code).
 - Two-factor step (`?step=2fa`): «التحقق بخطوتين», field «رمز المصادقة», button «تحقق». The step lasts 5 minutes. Five wrong codes in 15 minutes lock the code step for a while («محاولات كثيرة. حاول لاحقاً.»).
-- Passkey: «دخول سريع عبر Passkey» (the captcha must be filled first).
+- [since NEXT-RELEASE] The five wrong codes in 15 minutes are one budget per administrator, shared with every place that asks for the authenticator code after sign-in (account security, the passkey panel): a lock reached there also locks this sign-in step, and the reverse. During a flood of sign-in attempts on the store, a new visitor of the sign-in page may see the captcha notice «محاولات كثيرة. حاول لاحقاً.» before any code is shown: tell the merchant; it passes within about ten minutes after the flood stops.
+- Passkey: «دخول سريع عبر Passkey» (the captcha must be filled first). [since NEXT-RELEASE] If the merchant's security key is not offered, they type their user name (not their e-mail) first; an e-mail in the name field is treated as no name. A refused passkey sign-in shows the sign-in texts: «محاولات دخول كثيرة. حاول مرة أخرى بعد N دقيقة.» / "Too many sign-in attempts. Try again in N minutes." (passkey sign-in has its own limit per network address, separate from password sign-in) or «تسجيل الدخول غير متاح مؤقتاً. حاول لاحقاً.» / "Sign-in is temporarily unavailable. Try again later.": stop and tell the merchant; never retry for them.
 - Forgotten password: «نسيت كلمة المرور؟» → `/{locale}/admin-recover` (a code goes to the owner's mailbox).
 - **The merchant types the user name, password, captcha, two-factor code and passkey.** The agent never asks for them, never types them, never stores them, and never bypasses or solves a captcha. If the agent's browser session lands on the sign-in page, stop and ask the merchant to sign in.
 - Staff accounts sign in at `/{locale}/staff-login` and reach only live chat; they cannot manage the store. A store task needs the merchant's admin session.
 
 Sign-in errors (`?error=`): `invalid` «بيانات الدخول غير صحيحة.», `rate_limit` «محاولات كثيرة. حاول لاحقاً.», `unauthorized` «انتهت الجلسة. سجّل الدخول مجدداً.», `csrf` «انتهت صلاحية النموذج. أعد المحاولة.», `otp` «رمز المصادقة غير صحيح أو منتهٍ.», `turnstile` «فشل التحقق من الروبوت. أعد المحاولة.», `unavailable` «الخدمة غير متاحة حالياً.».
+
+- `login_locked` [since NEXT-RELEASE] «محاولات دخول كثيرة. حاول مرة أخرى بعد N دقيقة.» / "Too many sign-in attempts. Try again in N minutes." (N is 1–60): stop and tell the merchant; they wait, or sign in with a passkey or their other sign-in name (user name or e-mail). Never retry for them.
+- `login_unavailable` [since NEXT-RELEASE] «تسجيل الدخول غير متاح مؤقتاً. حاول لاحقاً.» / "Sign-in is temporarily unavailable. Try again later.": tell the merchant; password and passkey sign-in are refused until the store's limiter works again (sessions already signed in still work).
 
 ## 2. Session
 
@@ -91,10 +95,10 @@ The server re-encodes pictures to WebP (longest side 2400 px). A shape warning (
 
 ## 11. When the panel differs from this skill
 
-Do not guess a label, a field or a rule:
+Where the newest skill still differs, the panel wins. Do not guess a label, a field or a rule:
 
 1. Stop on the step that differs.
-2. Make sure you are on the newest skill (`SKILL.md` §6): its only source is `https://github.com/yassersky1/groupkom-digital-store-skill`. If a newer version is published, switch to it completely, drop the older copy, and read the screen again in it. If the newest skill still differs from the panel, the panel wins and the steps below apply.
+2. Make sure you are on the newest skill (`SKILL.md` §6). If the newest skill still differs from the panel, the panel wins.
 3. If the difference is only a label or a position and the meaning is plain, continue and note it.
 4. If a button, field or rule is missing, new, or acts differently (more or less dangerous), do not press it: report the screen, what the skill says, what the panel shows, and the installed version, and ask the merchant.
 5. Put every difference in the report so the skill can be updated.

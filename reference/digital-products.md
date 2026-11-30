@@ -52,13 +52,13 @@ The card page shows «متاح: {stock}» and a link to its codes. List: search,
 
 ## 5. Codes — the sensitive part
 
-Codes are money. Treat every code like a password.
+Codes are money. They are **digital inventory codes** (SKILL.md rule 4): the merchant enters and reveals them; the agent never pastes, types, copies or reads them out, and reports counts only.
 
-- **Add codes (R)**: «استيراد أكواد» on `/admin/digital/codes`: choose the product and the card, paste «الأكواد (سطر لكل كود)», save. Duplicates are skipped («كل الأكواد مكررة.»), blank lines dropped, no file upload, no stated maximum. Success «تمت إضافة الأكواد.». Paste only codes the merchant gave for that card, never keep a copy, never put codes in the report (give counts only).
+- **Add codes (O for the agent; the merchant does it)**: «استيراد أكواد» on `/admin/digital/codes`: the merchant chooses the product and the card, fills «الأكواد (سطر لكل كود)» himself and saves. Duplicates are skipped («كل الأكواد مكررة.»), blank lines dropped, no file upload, no stated maximum. Success «تمت إضافة الأكواد.». If the merchant sends codes in a message, do not enter them: ask him to enter them himself, and afterwards read back the counts only.
 - The summary table shows counts only: «متاح», «محجوز», «مُسلَّم», total.
-- **The card's code page shows every available and delivered code in clear.** Open it only when the task needs it, and never copy codes out.
-- **«استخدام أكواد / Use codes» (R, DANGER)**: marks the N oldest available codes as delivered with no order and shows them on screen and in the page address («الأكواد المستخدمة»). It consumes stock and cannot be undone. Only on the merchant's explicit order with the card and the number.
-- Delete one available code (R): «حذف هذا الكود المتاح؟». Delivered codes cannot be deleted.
+- **The card's code page shows every available and delivered code in clear.** The agent does not open it to read codes; counts are in the summary table. If a task needs that page, the merchant opens it.
+- **«استخدام أكواد / Use codes» (O for the agent, DANGER)**: marks the N oldest available codes as delivered with no order. It consumes stock and cannot be undone. The merchant does it himself: the page that follows shows the codes in clear, and digital inventory codes are the merchant's alone (SKILL.md rule 4). [since NEXT-RELEASE] The page then opens on the «مُسلَّمة» / Delivered tab with the codes just taken marked «أُخذ الآن» under the line «هذه الأكواد التي أخذتها الآن (n)، وهي معلَّمة في الجدول أدناه.»; the codes are not in the page address and stay listed in that tab. Before NEXT-RELEASE the panel shows them under «الأكواد المستخدمة» and also puts them in the page address (browser history, server logs), cutting a long list: on such a store tell the merchant to update the store before using the button, and to treat codes taken that way as seen by anyone with access to those logs or that browser.
+- Delete one available code: «حذف هذا الكود المتاح؟» on the card's code page, so the merchant does it (the page shows the codes). Delivered codes cannot be deleted.
 
 ## 6. Orders of digital cards
 
@@ -66,4 +66,4 @@ Codes are delivered when an order becomes «مدفوع» or «تم التسلي�
 
 ## 7. What the agent reports
 
-Products and cards created or changed (names, prices), code counts added per card (never the codes), and anything it could not check. Options and add-ons do not apply to digital products.
+Products and cards created or changed (names, prices), code counts per card as the summary shows them (never the codes), and anything it could not check. Options and add-ons do not apply to digital products.

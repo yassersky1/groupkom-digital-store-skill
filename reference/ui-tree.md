@@ -110,7 +110,7 @@ Sections, top to bottom:
 - The main country's price and quantity are read-only («السعر والكمية الأساسيان / Base price and quantity»); they come from the form above. **Its «متاح» tick box is editable** while another market is editable: unticking it hides the product in the main country. Never untick it unless the merchant asks.
 - A blank price for another market = not shown there («بدون سعر = غير معروض»). An unserved country carries «غير معروضة».
 - With versions, the grid has a price and quantity cell per version per market, and «لا يُباع في {country}».
-- «اقترح سعرًا» appears next to any empty price of a served market, with or without versions. It is the platform's ratio suggestion, not a central bank rate; see `rules.md` §3.
+- «اقترح سعرًا» appears next to any empty price of a served market, with or without versions. It is the platform's ratio suggestion; use it only with the merchant confirming each suggested price (`rules.md` §3).
 - A second market needs Pro (or a trial). On any other plan the notice is «باقتك تتضمن دولة واحدة. الأسعار في الدول الأخرى تحتاج باقة Pro.»
 - Success: «تم حفظ الأسعار والكميات حسب الدولة.» Errors: `invalid_value` (a price or quantity is wrong), `plan_required`, `unknown_specification`.
 - Save: «حفظ الأسعار والكميات حسب الدولة».

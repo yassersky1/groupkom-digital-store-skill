@@ -18,9 +18,12 @@ Note on the page: «تفعيل إتمام الطلب في Next يبقى عبر �
 | الدفع عند الاستلام / Cash on delivery | `enable_cash_on_delivery` | main country |
 | الاستلام من المتجر / Store pickup | `enable_store_pickup` | main country |
 | الدفع الإلكتروني (مفتاح عام لكل المتجر) / Online payment (store-wide switch) | `enable_payment_gateways` | master switch for every country's gateway |
-| كوبونات الخصم / Discount coupons | `enable_discount_coupons` | **no effect today** (`offers-and-coupons.md` §1) |
+| كوبونات الخصم / Discount coupons | `enable_discount_coupons` | coupons at checkout; by release below |
 | المحافظ / Wallets | `enable_wallets` | not verified what it changes for customers |
 | PayPal | `enable_paypal` | legacy switch |
+
+- [since NEXT-RELEASE] «كوبونات الخصم» lets signed-in customers apply a coupon in the cart and at checkout (`offers-and-coupons.md` §1). Off by default, also on existing stores after the update. R like every switch here. Every payment method then charges the discounted total.
+- Before NEXT-RELEASE: «كوبونات الخصم» has **no effect** (coupons are not redeemed).
 
 Other markets have their own payment flags on the countries page (`markets.md` §3).
 

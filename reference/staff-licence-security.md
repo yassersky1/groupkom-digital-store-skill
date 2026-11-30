@@ -1,6 +1,6 @@
 # Employees, licence, updates and account security
 
-Checked against the platform source `12b18d0` (dev/server, 2026-11-30), in code, not in a signed-in session. Labels are «Arabic / English». Classes as in `settings-tree.md`.
+Checked for skill 2.1.0 against the platform source of release NEXT-RELEASE, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). Labels are «Arabic / English». Classes as in `settings-tree.md`.
 
 These screens hold people's access and the store's money and code. An agent reads them; it changes almost nothing.
 
@@ -17,7 +17,18 @@ These screens hold people's access and the store's money and code. An agent read
 - Read: «اسم المنتج», «الإصدار المثبّت / Installed version», «حالة التحديث», the available version when there is one. Name the installed version in every report.
 - «التحقق من التحديثات / Check for updates»: only reads («تم فحص حالة التحديث.»). R, harmless.
 - **«تحديث الآن / Update now» is O**: it installs a new platform version on the merchant's store («تأكيد تطبيق التحديث الموقّع على هذا التثبيت؟»). Never press it, even when asked in passing; the merchant presses it.
+- [since NEXT-RELEASE] **Release notes** (read only). With an update available, the box «ملاحظات الإصدار» / "Release notes" above «تحديث الآن» shows the notes of the offered release in the page language, else in the other language with «لم تُكتب ملاحظات هذا الإصدار بالعربية؛ تظهر بالإنجليزية.»; without notes: «لا تتوفر ملاحظات إصدار لهذا التحديث.». After an update, «ما الجديد في الإصدار X» / "What is new in version X" shows the notes of the installed version (nothing when they are not known). An agent may read them to the merchant; it never presses «تحديث الآن» (O).
 - Release control panels («Prepare», «Publish», «Promote») appear only on the platform's own development install and are O.
+
+## 2b. [since NEXT-RELEASE] Store management skill card (on the About page)
+
+The card «مهارة إدارة المتجر» / "Store management skill" shows on every store; it only links out and shows no version number.
+
+- Lead «ملف إرشادي تعطيه لوكيل الذكاء الاصطناعي الذي تستخدمه ليدير متجرك من لوحة التحكم كما تفعل أنت.» / "A guidance file you give to the AI agent you use, so it can run your store from the control panel the way you do."
+- «يأتي التحميل دائمًا بأحدث نسخة من مصدرها الأصلي. إن كانت لدى وكيلك نسخة أقدم فاستبدلها بهذه.» / "The download always brings the newest version from its original source. If your agent has an older copy, replace it with this one."
+- Button «تحميل مهارة إدارة المتجر» / "Download the store management skill": downloads the newest skill as a zip made by GitHub from the skill's public repository (`SKILL.md` and `reference/` inside one top folder). It is the only link on the card.
+- Safety line «يعمل الوكيل في متصفحك أنت بعد أن تسجّل الدخول بنفسك. لا تعطه كلمة مرور ولا رمز تحقق أبدًا.» / "The agent works in your own browser after you sign in yourself. Never give it a password or a verification code."
+- **O for the agent**: the merchant downloads the skill and gives it to their agent; an agent never downloads, installs or replaces skills for the merchant. Where the skill comes from: `SKILL.md` §6.
 
 ## 3. Licence (on the About page; `/{locale}/admin/licence` redirects there)
 
@@ -36,3 +47,5 @@ The agent never opens these forms to act, never reads out a setup key or link, a
 ## 5. Sign-in pages
 
 See `operating-the-panel.md` §1. Recovery (`/admin-recover`) and owner activation (`/admin-activate`) are the merchant's own steps (O).
+- [since NEXT-RELEASE] Account security, the staff password page and the passkey panel may show «محاولات كثيرة بكلمة المرور الحالية. حاول مرة أخرى بعد قليل (حتى ساعة).» / "Too many current-password attempts. Try again later (up to one hour)." or «التحقق من كلمة المرور غير متاح مؤقتاً. حاول لاحقاً.» / "Password checks are temporarily unavailable. Try again later." The agent never changes account security; it only reports these to the merchant.
+- [since NEXT-RELEASE] The same limit notice also appears after five wrong authenticator codes on these panels (the code budget is shared with the sign-in two-factor step: `operating-the-panel.md` §1).
