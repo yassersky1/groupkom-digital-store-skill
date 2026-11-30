@@ -1,6 +1,6 @@
 ---
 name: store-product-entry
-description: Add or update physical products in a Store-platform-core store through its control panel (admin). Use when a merchant gives you the panel link plus an image folder (on their device or in Google Drive) and asks you to enter products, or sends a product or price list to load. Covers every product screen and button, required and optional fields in Arabic and English, images cropped to the recommended 1:1 frame, prices per selling country (central bank rate for other currencies), specifications (versions with their own price), options and paid add-ons, the Excel import, and checking the result on the storefront.
+description: Add or update physical products in a Store-platform-core store through its control panel (admin). Use when a merchant gives you the panel link plus an image folder (on their device or in Google Drive) and asks you to enter products, or sends a product or price list to load. Covers every product screen and button, required and optional fields in Arabic and English, images cropped to the recommended 1:1 frame, prices per selling country (central bank rate for other currencies), specifications (versions with their own price), options and paid add-ons, the Excel import, checking the result on the storefront, and, when the merchant asks, the home slider and banners.
 ---
 
 # Store product entry
@@ -12,16 +12,19 @@ Read only the reference you need:
 - `reference/ui-tree.md`: every screen, tab, button and route on the product path, and the sidebar tree.
 - `reference/fields.md`: every product field with its Arabic and English label, required or optional, limits, and what to type.
 - `reference/rules.md`: images, prices and markets, versions (specifications), options and add-ons, linked products, Excel import, storefront check.
+- `reference/sliders-banners.md`: the home slider (designer and older form), the super-design banners and block types, the offers strip, the announcement bar, category banners, scheduling, and the steps to enter a slide or a banner.
+- `reference/settings-tree.md`: every settings screen and field, each marked merchant, restricted or owner-only, plus the buttons that act without confirmation.
 
 ## 1. Hard rules
 
 1. Work only through the control panel of the store the merchant names. Never touch the database, server files, configuration or secret files, or another store.
-2. Change nothing outside products: no settings, payments, delivery, theme, footer, contact details, staff, customers or orders.
-3. Never invent facts. Names, prices, sizes, materials, origin, warranty or any health or medical claim come from the merchant or from the product's own data. A description you draft from what the merchant gave you is marked as a draft in your report.
-4. An unknown main price is never saved. The panel turns an empty main price into 0.00, which would sell the product for free, so ask the merchant first. Price 0 is only for a product the merchant says has no price. An empty price in another market is correct: it means "not sold there" (see `rules.md` §3).
-5. Never delete, unpublish or archive anything. Never edit an existing product unless the merchant names it.
-6. Sign-in may ask for a captcha, a two-factor code or a passkey. The merchant completes those steps. Never bypass, guess or store them. Never write a password, code or session value into a file, a note, the report or a URL.
-7. Stop and ask, in one message that lists every question, when: a price cannot be verified; a product matches an existing one (same name in either language and same main price); you cannot tell which pictures belong to products; a category, brand or option the merchant names does not exist (ask before creating it); or the panel contradicts this skill.
+2. Stay inside the scope the merchant named. Products are the default. Sliders and banners (`reference/sliders-banners.md`) and settings (`reference/settings-tree.md`) are in scope only when the merchant names the exact change. In settings, change only the fields the tree marks as merchant fields, and never a restricted or owner-only one. Never type a secret, password or code. Never touch staff, licence, updates, or the copyright line (it is fixed platform text).
+3. Some buttons act at once or cannot be undone: closing the store for maintenance, stopping a market, purging live chat, deleting a customer, disabling two-factor. Press one only when the merchant names that action in the same message.
+4. Never invent facts. Names, prices, sizes, materials, origin, warranty or any health or medical claim come from the merchant or from the product's own data. A description you draft from what the merchant gave you is marked as a draft in your report.
+5. An unknown main price is never saved. The panel turns an empty main price into 0.00, which would sell the product for free, so ask the merchant first. Price 0 is only for a product the merchant says has no price. An empty price in another market is correct: it means "not sold there" (see `rules.md` §3).
+6. Never delete, unpublish or archive anything. Never edit an existing product unless the merchant names it.
+7. Sign-in may ask for a captcha, a two-factor code or a passkey. The merchant completes those steps. Never bypass, guess or store them. Never write a password, code or session value into a file, a note, the report or a URL.
+8. Stop and ask, in one message that lists every question, when: a price cannot be verified; a product matches an existing one (same name in either language and same main price); you cannot tell which pictures belong to products; a category, brand or option the merchant names does not exist (ask before creating it); or the panel contradicts this skill.
 
 ## 2. Inputs to collect before touching the panel
 

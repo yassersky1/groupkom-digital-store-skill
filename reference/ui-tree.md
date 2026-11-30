@@ -15,7 +15,7 @@ Sidebar, group «الكتالوج» / Catalog
 
 The same seven screens form a tab bar on every catalogue screen. The tab for sections is «الأقسام»; the sidebar calls the same screen «أقسام المتجر».
 
-Other sidebar groups that matter to a product: «المبيعات / Sales» (orders, customers, discounts), «المحتوى / Content» (pages, sliders, delivery), «الإعدادات / Settings» (not covered by this version of the skill; change nothing there).
+Other sidebar groups that matter to a product: «المبيعات / Sales» (orders, customers, discounts), «المحتوى / Content» (pages, sliders, delivery), «الإعدادات / Settings» (see `settings-tree.md`; change only what that file marks as a merchant field, when the merchant asks).
 
 ## 1. Store products list — `/{locale}/admin/store-products`
 
