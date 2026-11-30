@@ -91,9 +91,10 @@ The server re-encodes pictures to WebP (longest side 2400 px). A shape warning (
 
 ## 11. When the panel differs from this skill
 
-The panel wins. Do not guess a label, a field or a rule:
+Do not guess a label, a field or a rule:
 
 1. Stop on the step that differs.
-2. If the difference is only a label or a position and the meaning is plain, continue and note it.
-3. If a button, field or rule is missing, new, or acts differently (more or less dangerous), do not press it: report the screen, what the skill says, what the panel shows, and the installed version, and ask the merchant.
-4. Put every difference in the report so the skill can be updated.
+2. Check for a newer skill first (`SKILL.md` §6 "Checking for a newer skill"): the public repository `https://github.com/yassersky1/groupkom-digital-store-skill`, and only that address. If a newer version or one matching the installed release describes the screen, tell the merchant and work from it. If not, the panel wins and the steps below apply.
+3. If the difference is only a label or a position and the meaning is plain, continue and note it.
+4. If a button, field or rule is missing, new, or acts differently (more or less dangerous), do not press it: report the screen, what the skill says, what the panel shows, and the installed version, and ask the merchant.
+5. Put every difference in the report so the skill can be updated.
