@@ -1,6 +1,6 @@
 # Store design: library, colours, dark mode and the `super` settings
 
-Checked for skill 2.1.0 against the platform source of release NEXT-RELEASE, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). Labels are «Arabic / English». Classes as in `settings-tree.md`: everything here is **M**, changed only when the merchant names the setting and the value, except where marked. The home builder and banners are in `sliders-banners.md`.
+Checked for skill 2.1.0 against the platform source of release 3.3.0, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). Labels are «Arabic / English». Classes as in `settings-tree.md`: everything here is **M**, changed only when the merchant names the setting and the value, except where marked. The home builder and banners are in `sliders-banners.md`.
 
 Design changes are what every visitor sees. Before saving, tell the merchant what will change; after saving, check the storefront in both languages, on a phone width, in light and dark.
 
@@ -18,7 +18,7 @@ Design changes are what every visitor sees. Before saving, tell the merchant wha
 | General settings | `/admin/settings` | store name, «أيقونة المتجر» (the logo), home sections order, announcement bar, product suggestions |
 | Invoice | `/admin/settings/invoice` | invoice colours and logo |
 
-[since NEXT-RELEASE] The home, header and footer sections and the announcement bar have a country picker (§4, §7; `settings-tree.md` §2b; `sliders-banners.md` §3e).
+[since 3.3.0] The home, header and footer sections and the announcement bar have a country picker (§4, §7; `settings-tree.md` §2b; `sliders-banners.md` §3e).
 
 The design sections appear in the Settings hub only while the active design has settings there (only `super` has). Opened directly under another design they show «لا توجد إعدادات في هذا القسم لتصميم متجرك الحالي.».
 
@@ -105,7 +105,7 @@ Errors: `invalid_design_settings` «إحدى القيم غير صالحة. را�
 
 **«شريط العروض»** — see `sliders-banners.md` §4 (it replaces the general announcement bar under `super`).
 
-[since NEXT-RELEASE] **Per country** (two or more countries served; mechanics in `settings-tree.md` §2b): a country picker sits at the top. `?country=KW` shows only the card «شريط العروض في {c}» / "Offers strip in {c}" with the line «شريط العروض وحده يمكن أن يختلف لكل دولة. الشريط العلوي والقائمة واحدة في كل الدول؛ عدّلهما من «عام».». The strip's messages and links start empty; its source, motion and seconds start as the general ones. **An own strip set to its own messages with no message is hidden in that country** (the general announcement never shows there in its place); if that country also has its own announcement bar, that one shows.
+[since 3.3.0] **Per country** (two or more countries served; mechanics in `settings-tree.md` §2b): a country picker sits at the top. `?country=KW` shows only the card «شريط العروض في {c}» / "Offers strip in {c}" with the line «شريط العروض وحده يمكن أن يختلف لكل دولة. الشريط العلوي والقائمة واحدة في كل الدول؛ عدّلهما من «عام».». The strip's messages and links start empty; its source, motion and seconds start as the general ones. **An own strip set to its own messages with no message is hidden in that country** (the general announcement never shows there in its place); if that country also has its own announcement bar, that one shows.
 
 ## 5. Product page (`/design/product`)
 
@@ -122,7 +122,7 @@ The product edit page under `super` also has «الوصف المفصّل» (long
 - **«صور التصنيفات»**: see `sliders-banners.md` §4.
 - **Cart «السلة وإتمام الطلب»**: «عرض اقتراحات المنتجات في صفحة السلة» (on; suggestions must also be on in General settings «اقتراحات المنتجات»); «تلميح ملاحظة الطلب» (160, one line). Prices, fees, payment methods and order rules do not change here.
 - **Home page options**: «المسافة بين الأقسام» and «محاذاة العناوين» (`sliders-banners.md` §3a).
-- [since NEXT-RELEASE] They are one for every country («تباعد الأقسام ومحاذاة العناوين واحدة في كل الدول؛ عدّلها من «عام».»).
+- [since 3.3.0] They are one for every country («تباعد الأقسام ومحاذاة العناوين واحدة في كل الدول؛ عدّلها من «عام».»).
 
 ## 7. Footer (`/design/footer`)
 
@@ -130,7 +130,7 @@ The product edit page under `super` also has «الوصف المفصّل» (long
 
 **«أعمدة الروابط»**: up to 4 columns of up to 8 links; each column «عنوان العمود» (40) and «محتوى العمود»: «روابط تكتبها» or «صفحات المتجر». With no column, a column of the store pages shows.
 
-[since NEXT-RELEASE] **Per country** (two or more countries served; mechanics in `settings-tree.md` §2b): a country picker sits at the top; `?country=KW` shows the cards «معلومات التذييل في {c}» / "Footer details in {c}" and «أعمدة الروابط في {c}» / "Link columns in {c}", each with its own switch «نص خاص بهذه الدولة» and «حفظ». Text fields (main line, short description, app links, commercial registration number, link columns) start empty; the payment marks and «إظهار أيقونات وسائل التواصل» start as the general ones. An empty main line still shows the store name. The copyright line is not per country (fixed platform text).
+[since 3.3.0] **Per country** (two or more countries served; mechanics in `settings-tree.md` §2b): a country picker sits at the top; `?country=KW` shows the cards «معلومات التذييل في {c}» / "Footer details in {c}" and «أعمدة الروابط في {c}» / "Link columns in {c}", each with its own switch «نص خاص بهذه الدولة» and «حفظ». Text fields (main line, short description, app links, commercial registration number, link columns) start empty; the payment marks and «إظهار أيقونات وسائل التواصل» start as the general ones. An empty main line still shows the store name. The copyright line is not per country (fixed platform text).
 
 ## 8. Other designs
 

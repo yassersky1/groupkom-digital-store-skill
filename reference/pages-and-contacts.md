@@ -1,6 +1,6 @@
 # Pages and contact details
 
-Checked for skill 2.1.0 against the platform source of release NEXT-RELEASE, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). `{locale}` is `ar` or `en`. Labels are the panel's text as «Arabic / English».
+Checked for skill 2.1.0 against the platform source of release 3.3.0, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). `{locale}` is `ar` or `en`. Labels are the panel's text as «Arabic / English».
 
 Two things share one idea: a page is a text page of the store, and contact details are the values that point customers to the store. Some contact details live on the **contact-us page**, some in the **social settings**, and some in the **design settings**. Read this file before you enter or change any of them.
 
@@ -39,7 +39,7 @@ The new-page form also has the «بيانات التواصل» contact block (§
 - **System pages:** the slug is read-only (it cannot be renamed). Delete is hidden.
 - The contact details block is shown on every page.
 - [since 3.2.0] Only the contact-us page has the country picker and the note that it needs a database update; with a country picked it shows the contact details card (§3).
-- [since NEXT-RELEASE] With a country picked (`/admin/pages/{id}?country=KW`) it shows two cards, each with its own switch: the page title and text (§3b), then the contact details (§3).
+- [since 3.3.0] With a country picked (`/admin/pages/{id}?country=KW`) it shows two cards, each with its own switch: the page title and text (§3b), then the contact details (§3).
 - Buttons: «رجوع / Back», «حفظ / Save», «حذف / Delete» (not on system pages).
 - Messages: «تم الإنشاء.», «تم الحفظ.», «تم تحديث الحالة.», «تم الحذف.», «لا يمكن حذف صفحات النظام.», «تعذر الحفظ.», «انتهت الجلسة.»
 
@@ -105,14 +105,14 @@ Not found anywhere in the store as fields of their own: opening hours, a store a
 - Where it applies:
   - social links: the storefront footer, the dock, the mobile config and the invoice;
   - contact-us details: only the contact page, mobile and the legacy page.
-  - [since NEXT-RELEASE] the page title and text have their own switch (§3b); before it, the title and text are shared by every country.
+  - [since 3.3.0] the page title and text have their own switch (§3b); before it, the title and text are shared by every country.
   - top bar (super only): when the contact part is on and the contact-us page is published, the top bar shows that country's contact-us phone and e-mail; when it is unpublished, both are empty for that country.
   - invoice: the order's country is used. The phone is blank when the contact part is own and the social part is not; the contact-us phone replaces the social WhatsApp when it is set. The e-mail is the contact-us e-mail; the sender address is used only in the general mode and when the e-mail is empty. An invoice is a snapshot: it keeps the values from the day it was issued.
 - Empty general values: a social link or channel with no value is left out everywhere.
-- [since NEXT-RELEASE] **A country that cannot be edited now.** When the address names a country that is not served, is paused or removed, or the country list could not be loaded, the page shows only «لا يمكن تعديل هذه الدولة الآن: ليست من دول البيع في المتجر، أو تعذّر تحميل قائمة الدول. …» / "This country cannot be edited now: …" and «افتح «عام»» / "Open “General”", with no form (social page, contact-us editor, and the other per-country screens). Reload later or report it; never edit «عام» instead unless the merchant says so.
+- [since 3.3.0] **A country that cannot be edited now.** When the address names a country that is not served, is paused or removed, or the country list could not be loaded, the page shows only «لا يمكن تعديل هذه الدولة الآن: ليست من دول البيع في المتجر، أو تعذّر تحميل قائمة الدول. …» / "This country cannot be edited now: …" and «افتح «عام»» / "Open “General”", with no form (social page, contact-us editor, and the other per-country screens). Reload later or report it; never edit «عام» instead unless the merchant says so.
 - **Class.** The values of a country's own contacts are M (the merchant names the country, the field and the value). Switching a country's own contacts on or off is **R**: it changes what customers in that country see. The same class applies to every other per-country switch and start (texts, home page, slider, assistant information).
 
-## 3b. [since NEXT-RELEASE] Per-country contact-us title and text
+## 3b. [since 3.3.0] Per-country contact-us title and text
 
 On the contact-us editor with a country picked, the card «عنوان صفحة «اتصل بنا» ونصّها في {c}» / "“Contact us” page title and text in {c}" sits above the contact details card. A country may keep the general text with its own numbers, or the reverse. The general mechanics of these cards (switch, status lines, starting values, «ابدأ من النص العام») are in `settings-tree.md` §2b.
 

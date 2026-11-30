@@ -1,6 +1,6 @@
 # Settings tree
 
-Checked for skill 2.1.0 against the platform source of release NEXT-RELEASE, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). `{locale}` is `ar` or `en`. Labels are the panel's text as «Arabic | English».
+Checked for skill 2.1.0 against the platform source of release 3.3.0, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). `{locale}` is `ar` or `en`. Labels are the panel's text as «Arabic | English».
 
 Each field and button has a class:
 
@@ -60,14 +60,14 @@ Title: إعدادات المتجر / Store settings.
 - رابط (اختياري) / Link (optional): a site path or an http(s) address, up to 500 characters
 - سرعة حركة شريط الأخبار / Announcement speed: 20 to 160 px per second, default 60; presets بطيئة / Slow, عادية / Normal, سريعة / Fast
 - The bar's colours are set on the visual identity page. Under the super design, the offers strip replaces this bar (`sliders-banners.md` §4).
-- [since NEXT-RELEASE] Per country (§2b): with two or more countries served, the panel has the country picker; `?country=KW` shows only that country's card «شريط الإعلان في {c}» / "Announcement bar in {c}" with the same fields and its own «حفظ». Colours stay one for every country («ألوان الشريط من الهوية البصرية، وهي واحدة في كل الدول.»). Errors: «اكتب نص الإعلان، أو أطفئ الشريط لهذه الدولة.», «رابط الإعلان يجب أن يكون مسارًا في المتجر أو رابطًا يبدأ بـ http(s).».
+- [since 3.3.0] Per country (§2b): with two or more countries served, the panel has the country picker; `?country=KW` shows only that country's card «شريط الإعلان في {c}» / "Announcement bar in {c}" with the same fields and its own «حفظ». Colours stay one for every country («ألوان الشريط من الهوية البصرية، وهي واحدة في كل الدول.»). Errors: «اكتب نص الإعلان، أو أطفئ الشريط لهذه الدولة.», «رابط الإعلان يجب أن يكون مسارًا في المتجر أو رابطًا يبدأ بـ http(s).».
 
 **Product suggestions** — «اقتراحات المنتجات / Product suggestions» (M), save «حفظ الاقتراحات / Save suggestions» (needs a database update):
 - «عملاء اشتروا أيضاً» في صفحة المنتج / "Customers also bought" on the product page
 - «بدائل متوفرة» عند نفاد المنتج / "Available alternatives" when sold out
 - اقتراحات في صفحة السلة / Suggestions on the cart page
 
-## 2b. [since NEXT-RELEASE] Per-country texts (stores serving two or more countries)
+## 2b. [since 3.3.0] Per-country texts (stores serving two or more countries)
 
 The text the merchant types can differ per country on four screens: the announcement bar (§2), the `super` offers strip (`/admin/settings/design/header`), the `super` footer details and link columns (`/admin/settings/design/footer`) (`design.md` §4, §7), and the contact-us page title and text (`pages-and-contacts.md` §3b). No new page or sidebar entry.
 
@@ -153,7 +153,7 @@ Title «تسجيل العملاء ودخولهم / Customer sign-up and sign-in�
 Sections: home, header, footer, product, catalog, cart. Only the super design has groups here. Other designs show «لا توجد إعدادات في هذا القسم لتصميم متجرك الحالي». Each group has its own «حفظ / Save» and is disabled unless the store is on Pro.
 
 - home and header: see `sliders-banners.md` §3 and §4.
-- [since NEXT-RELEASE] With two or more countries served, home and header have a country picker: header for the offers strip only (§2b), home for the country's own home page (`sliders-banners.md` §3e); footer for the footer details and link columns (§2b).
+- [since 3.3.0] With two or more countries served, home and header have a country picker: header for the offers strip only (§2b), home for the country's own home page (`sliders-banners.md` §3e); footer for the footer details and link columns (§2b).
 - catalog: category banners (`sliders-banners.md` §4).
 - footer: the footer fields (13 fields plus links). **No copyright field exists: the line is fixed platform text.**
 - product, cart: the product page, offer, reviews, product card and cart fields.
@@ -182,7 +182,7 @@ Cities, areas and fees. Not a settings screen, but the merchant may change them 
 
 - `/{locale}/admin/licence` redirects to `/admin/updates`.
 - The licence card: reading the plan and state is allowed; «تحديث الحالة / Refresh status» is R (harmless); choosing a plan, checkout, sending a transfer receipt and cancelling a licence order are O. Detail: `staff-licence-security.md` §3.
-- [since NEXT-RELEASE] The About page also shows the release notes («ملاحظات الإصدار», «ما الجديد في الإصدار X») and the store management skill card (read only; `staff-licence-security.md` §2, §2b).
+- [since 3.3.0] The About page also shows the release notes («ملاحظات الإصدار», «ما الجديد في الإصدار X») and the store management skill card (read only; `staff-licence-security.md` §2, §2b).
 - «التحقق من التحديثات / Check for updates» (R, harmless: it only reads) and «تحديث الآن / Update now» (O). Update now asks «تأكيد تطبيق التحديث الموقّع على هذا التثبيت؟» and is disabled unless the update is ready.
 - Release control (prepare, publish, promote, dev prepare, dev publish) is O; it appears only on the platform's own development install. Promote asks «اختبرت هذا الإصدار على كاردكوم وأوافق على إتاحته لجميع التثبيتات المستقرة المؤهلة». Never press these.
 
@@ -228,7 +228,7 @@ Forbidden unless the merchant gives an explicit order in the same message, namin
 6. Removing the invoice logo (tick box, applied at Save).
 7. Removing a store country with its «×» chip. It changes only the list, but the merchant should still decide it.
 8. [since 3.2.0] Switching a country's own contacts on or off (`pages-and-contacts.md` §3).
-9. [since NEXT-RELEASE] Switching a country's own texts (§2b), home page or slider (`sliders-banners.md` §3e) or assistant's store information (`ai-and-reports.md` §2b) on or off, or starting it.
+9. [since 3.3.0] Switching a country's own texts (§2b), home page or slider (`sliders-banners.md` §3e) or assistant's store information (`ai-and-reports.md` §2b) on or off, or starting it.
 10. Any action listed as DANGER or outward-facing in another reference (orders, offers, delivery, digital codes, messaging, payments).
 
 ## 20. Rules for settings changes

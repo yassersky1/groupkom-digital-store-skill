@@ -1,6 +1,6 @@
 # Rules for product entry
 
-Checked against the platform source `12b18d0` (dev/server, 2026-11-30), in code, not in a signed-in session; the discounts line in §3 also against release NEXT-RELEASE. Field keys in `code font` are the names the save API uses; `fields.md` maps them to the panel labels.
+Checked against the platform source `12b18d0` (dev/server, 2026-11-30), in code, not in a signed-in session; the discounts line in §3 also against release 3.3.0. Field keys in `code font` are the names the save API uses; `fields.md` maps them to the panel labels.
 
 ## 1. Pictures
 
@@ -39,8 +39,8 @@ Checked against the platform source `12b18d0` (dev/server, 2026-11-30), in code,
 **Platform suggestion.** The panel's «اقترح سعرًا» button uses the median ratio between this product's prices in that country and its main price; when the product has none, the ratio of other products of the same category (the panel then says «محسوب من أسعارك في {country} لمنتجات نفس التصنيف.»). When it cannot compute, it shows a reason instead. It never saves by itself. Use it only as the panel offers it, and only with the merchant confirming each suggested price before saving.
 
 **Discounts.** The product has no sale-price field. Offers live on the discounts screen (`offers-and-coupons.md`). Create one only when the merchant asks for it.
-- [since NEXT-RELEASE] A percentage offer applies in every country it runs in, a fixed-amount offer only in the countries where an amount is typed for it (`offers-and-coupons.md` §1).
-- Before NEXT-RELEASE: a percentage offer applies in every country, a fixed-amount offer only in the main country.
+- [since 3.3.0] A percentage offer applies in every country it runs in, a fixed-amount offer only in the countries where an amount is typed for it (`offers-and-coupons.md` §1).
+- Before 3.3.0: a percentage offer applies in every country, a fixed-amount offer only in the main country.
 
 ## 4. Versions (specifications, «المواصفات»)
 

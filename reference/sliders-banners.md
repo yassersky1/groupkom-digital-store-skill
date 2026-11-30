@@ -1,6 +1,6 @@
 # Sliders and banners
 
-Checked for skill 2.1.0 against the platform source of release NEXT-RELEASE, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). `{locale}` is `ar` or `en`. Labels are the panel's text as «Arabic | English». In §2 «Required» means the panel or server refuses the save without it; in §3 (super blocks) «needed» means the block is not shown on the storefront while the field is empty (the save is not refused). The slider designer is on by default; if the panel shows the older form instead, follow §2b.
+Checked for skill 2.1.0 against the platform source of release 3.3.0, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). `{locale}` is `ar` or `en`. Labels are the panel's text as «Arabic | English». In §2 «Required» means the panel or server refuses the save without it; in §3 (super blocks) «needed» means the block is not shown on the storefront while the field is empty (the save is not refused). The slider designer is on by default; if the panel shows the older form instead, follow §2b.
 
 Two kinds of picture appear on the home page:
 
@@ -14,7 +14,7 @@ Two kinds of picture appear on the home page:
 - `/{locale}/admin/sliders/new`: opens the designer.
 - `/{locale}/admin/sliders/{id}`: opens the designer, or the legacy form if the designer is off.
 - `/{locale}/admin/sliders/{id}/design`: the designer for an existing slide.
-- [since NEXT-RELEASE] With two or more countries served, `?country=KW` on any of these works on that country's own slides (§3e).
+- [since 3.3.0] With two or more countries served, `?country=KW` on any of these works on that country's own slides (§3e).
 
 ## 2. Home slider, designer (default)
 
@@ -67,7 +67,7 @@ The slide needs a background image or a video before it can be saved («أضف �
 **Toolbar and save**: «الكمبيوتر / Desktop» and «الجوال / Mobile» switch the preview; «معاينة المتجر / Preview store» opens the storefront in a new tab; undo and redo; «خطوط المحاذاة / Alignment guides».
 Save: «حفظ التصميم / Save design» (enabled only after a change). Messages: «تم حفظ التصميم.», «تم إنشاء الشريحة.», «تغييرات غير محفوظة».
 
-[since NEXT-RELEASE] «يجري الآن تعديل آخر على الشرائح. انتظر لحظة ثم احفظ مرة أخرى.» means another slide change is running: wait, then save again.
+[since 3.3.0] «يجري الآن تعديل آخر على الشرائح. انتظر لحظة ثم احفظ مرة أخرى.» means another slide change is running: wait, then save again.
 
 ### 2b. The older form (only when the designer is off or its storage is missing)
 
@@ -137,9 +137,9 @@ Input over a length or count limit is refused with the field named; nothing is c
 - **Image circles**: title (80); size large or small; up to 16 items with a picture, a name (40) and a link.
 - **Stories**: title (80); «مدة القصة المصوّرة» 3 to 15 seconds (default 6) for picture stories; up to 20 items, each a cover and video, a title (60) and a linked product.
 
-### 3e. [since NEXT-RELEASE] Home page and slider per country (stores serving two or more countries)
+### 3e. [since 3.3.0] Home page and slider per country (stores serving two or more countries)
 
-Before NEXT-RELEASE the home page and the slider are general only: the same in every country, with no picker.
+Before 3.3.0 the home page and the slider are general only: the same in every country, with no picker.
 
 The home builder (`/{locale}/admin/settings/design/home`, only under `super`) and the slider (`/{locale}/admin/sliders`) each have a country picker «الدولة / Country»: «عام / General» plus each served country (main marked «الرئيسية»). Shown only while two or more countries are served and the database has the update (otherwise «الصفحة الرئيسية الخاصة بكل دولة تحتاج تحديث قاعدة البيانات. تعمل الصفحة العامة كالمعتاد.»). «عام» is today's page with the line ««عام»: الصفحة الرئيسية التي تظهر في كل دولة لم تُفعَّل لها صفحة خاصة.» (builder) or ««عام»: الشرائح التي تظهر في كل دولة لم تُفعَّل لها شرائح خاصة.» (slider).
 
@@ -164,8 +164,8 @@ Errors: «اختر أولًا: نسخة من العام أو البدء فارغ
 
 These are settings screens. Change them only when the merchant asks for that exact change.
 
-- **Offers strip** («شريط العروض / Offers strip»), `/{locale}/admin/settings/design/header`: «ما يظهر في الشريط / What the strip shows» (the general announcement text, the strip's own messages, or hide the strip). Own messages: up to 6; text (120 characters per language, at least one language); optional link (a site path or https); «إضافة رسالة / Add message». Row tools «نقل لأعلى», «نقل لأسفل», «حذف» (removed at once, no confirmation). Time per message 3 to 20 seconds (default 6), shown only in the switching mode. «حركة الشريط / Strip motion»: automatic (default), change between messages, or moving all the time. Speed comes from the general settings. [since NEXT-RELEASE] Per country: `design.md` §4 (an own strip with no message is hidden in that country).
-- **General announcement bar** («شريط الأخبار / Announcement bar»), the General settings page: show it or not; Arabic text and English text (200 characters each); optional link (a site path or http/https); speed 20 to 160 px per second (default 60); colours from the visual identity. Under the super design, the offers strip replaces this bar. [since NEXT-RELEASE] Per country: `settings-tree.md` §2b.
+- **Offers strip** («شريط العروض / Offers strip»), `/{locale}/admin/settings/design/header`: «ما يظهر في الشريط / What the strip shows» (the general announcement text, the strip's own messages, or hide the strip). Own messages: up to 6; text (120 characters per language, at least one language); optional link (a site path or https); «إضافة رسالة / Add message». Row tools «نقل لأعلى», «نقل لأسفل», «حذف» (removed at once, no confirmation). Time per message 3 to 20 seconds (default 6), shown only in the switching mode. «حركة الشريط / Strip motion»: automatic (default), change between messages, or moving all the time. Speed comes from the general settings. [since 3.3.0] Per country: `design.md` §4 (an own strip with no message is hidden in that country).
+- **General announcement bar** («شريط الأخبار / Announcement bar»), the General settings page: show it or not; Arabic text and English text (200 characters each); optional link (a site path or http/https); speed 20 to 160 px per second (default 60); colours from the visual identity. Under the super design, the offers strip replaces this bar. [since 3.3.0] Per country: `settings-tree.md` §2b.
 - **Category banners** («صور التصنيفات / Category banners»), `/{locale}/admin/settings/design/catalog`: show category banners or not; the category name placed over the picture or below it. Per category: a large-screen picture «صورة الشاشات الكبيرة (مطلوبة)» (**required** for that category), an optional phone picture, «نص قصير» in Arabic and English (140 each), «وصف الصورة لقارئات الشاشة» in Arabic and English (120 each). Buttons: «إضافة صورة / Add banner», «تعديل / Edit», «حفظ الصورة / Save banner», «إلغاء / Cancel», «حذف الصورة / Remove banner» (asks «هل تريد حذف صورة هذا التصنيف؟»). PNG, JPEG or WebP up to 9 MiB. Hint sizes 1440 × 371 and 750 × 563.
 
 ## 5. Scheduling
@@ -188,7 +188,7 @@ These are settings screens. Change them only when the merchant asks for that exa
 - Slider and banner pictures: JPEG, PNG or WebP only. GIF and animated files are refused. 10 MB. The server converts them to WebP, keeps the longest side at 2400 px at most, and does not crop them. Cropping for each size is done by the «طريقة الملء» setting (slider) or the size settings (banners).
 - Slider video: MP4 or MOV, up to 30 MB and 60 seconds; the sound is removed and the video converted to H.264; a poster picture is taken from it.
 - Banner video: MP4 only in the picker, up to 30 MB.
-- [since NEXT-RELEASE] **Only this store's own uploads.** A slide (general or a country's) may add only pictures and videos uploaded to this store's slider through the panel; any other file path or address is refused (in the designer: «تحقق من الحقول ثم أعد المحاولة.», «مسار الفيديو غير صالح.» or «تعذر حفظ التصميم: بيانات غير صالحة.»; in the older form: «تعذر تنفيذ العملية.»). Older slides keep their files. Upload the merchant's file in the designer; never paste a picture address from elsewhere.
+- [since 3.3.0] **Only this store's own uploads.** A slide (general or a country's) may add only pictures and videos uploaded to this store's slider through the panel; any other file path or address is refused (in the designer: «تحقق من الحقول ثم أعد المحاولة.», «مسار الفيديو غير صالح.» or «تعذر حفظ التصميم: بيانات غير صالحة.»; in the older form: «تعذر تنفيذ العملية.»). Older slides keep their files. Upload the merchant's file in the designer; never paste a picture address from elsewhere.
 - Category banner: PNG, JPEG or WebP, 9 MiB.
 
 ## 8. Conditional states
@@ -198,7 +198,7 @@ These are settings screens. Change them only when the merchant asks for that exa
 - Super blocks, the offers strip and category banners: only when the super design is the active design. Writing needs Pro.
 - If the store's super-design storage is missing, the page answers that the home page cannot be saved yet. Report it; do not work around it.
 - Digital products block: shown only while digital products are on.
-- [since NEXT-RELEASE] Country picker on the builder and slider screens: only while two or more countries are served and the database has the update (§3e).
+- [since 3.3.0] Country picker on the builder and slider screens: only while two or more countries are served and the database has the update (§3e).
 
 ## 9. Procedure for a slide or a banner
 

@@ -22,8 +22,8 @@ Note on the page: «تفعيل إتمام الطلب في Next يبقى عبر �
 | المحافظ / Wallets | `enable_wallets` | not verified what it changes for customers |
 | PayPal | `enable_paypal` | legacy switch |
 
-- [since NEXT-RELEASE] «كوبونات الخصم» lets signed-in customers apply a coupon in the cart and at checkout (`offers-and-coupons.md` §1). Off by default, also on existing stores after the update. R like every switch here. Every payment method then charges the discounted total.
-- Before NEXT-RELEASE: «كوبونات الخصم» has **no effect** (coupons are not redeemed).
+- [since 3.3.0] «كوبونات الخصم» lets signed-in customers apply a coupon in the cart and at checkout (`offers-and-coupons.md` §1). Off by default, also on existing stores after the update. R like every switch here. Every payment method then charges the discounted total.
+- Before 3.3.0: «كوبونات الخصم» has **no effect** (coupons are not redeemed).
 
 Other markets have their own payment flags on the countries page (`markets.md` §3).
 

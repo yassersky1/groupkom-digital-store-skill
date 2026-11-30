@@ -1,6 +1,6 @@
 # Selling in several countries (markets)
 
-Checked for skill 2.1.0 against the platform source of release NEXT-RELEASE, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). Labels are «Arabic / English». Classes as in `settings-tree.md`. This file gathers in one place what other files say per screen.
+Checked for skill 2.1.0 against the platform source of release 3.3.0, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). Labels are «Arabic / English». Classes as in `settings-tree.md`. This file gathers in one place what other files say per screen.
 
 ## 1. Words
 
@@ -32,10 +32,10 @@ Checked for skill 2.1.0 against the platform source of release NEXT-RELEASE, in 
 | delivery cities, areas and fees per country | `/admin/delivery`, «دولة التوصيل» tabs (`delivery.md`) | M |
 | payment gateway per country | `/admin/payments`, «بوابات الدفع حسب الدولة» (`payments.md`) | R |
 | [since 3.2.0] contacts per country | social page and contact-us editor, «وسائل خاصة بهذه الدولة» (`pages-and-contacts.md` §3) | values M; switch R |
-| [since NEXT-RELEASE] texts per country: announcement bar, `super` offers strip and footer, contact-us title and text | «نص خاص بهذه الدولة» (`settings-tree.md` §2b) | values M; switch R |
-| [since NEXT-RELEASE] home page and slider per country | builder and slider screens, «خاصة بهذه الدولة» (`sliders-banners.md` §3e) | start and switch R; edits as the general screen |
-| [since NEXT-RELEASE] offers per country | offer form, «الدول التي يعمل فيها العرض» (`offers-and-coupons.md` §2b) | M |
-| [since NEXT-RELEASE] assistant's store information per country | AI settings, «معلومات خاصة بهذه الدولة» (`ai-and-reports.md` §2b) | R |
+| [since 3.3.0] texts per country: announcement bar, `super` offers strip and footer, contact-us title and text | «نص خاص بهذه الدولة» (`settings-tree.md` §2b) | values M; switch R |
+| [since 3.3.0] home page and slider per country | builder and slider screens, «خاصة بهذه الدولة» (`sliders-banners.md` §3e) | start and switch R; edits as the general screen |
+| [since 3.3.0] offers per country | offer form, «الدول التي يعمل فيها العرض» (`offers-and-coupons.md` §2b) | M |
+| [since 3.3.0] assistant's store information per country | AI settings, «معلومات خاصة بهذه الدولة» (`ai-and-reports.md` §2b) | R |
 | stock view per country | `/admin/inventory`, «المخزون في دولة» (read only) | — |
 
 Main-country payment methods are the store's own switches on the payments page («الدولة الرئيسية تستخدم إعدادات الدفع الحالية للمتجر.»). A market's «بوابة الدفع» works only if the store-wide online payment switch is on, the market flag is on, and an active gateway in that country supports its currency («تُعرض بوابة الدفع فقط إذا كانت تدعم عملة هذه الدولة.»). Bank details are the store's for every country.
@@ -53,9 +53,9 @@ Main-country payment methods are the store's own switches on the payments page (
 - Served = the main country plus active markets with a currency, only while the plan allows several.
 - Prices, stock, delivery list and payment methods follow that country.
 - [since 3.2.0] A country's own contacts, when switched on, follow that country.
-- [since NEXT-RELEASE] A country's own texts, home page, slider and assistant information, when switched on, follow that country.
-- [since NEXT-RELEASE] Offers: a percentage offer applies in every country it runs in; a fixed-amount offer only where that country's amount is typed; an offer limited to chosen countries does not exist elsewhere (`offers-and-coupons.md` §1).
-- Before NEXT-RELEASE: percentage offers apply everywhere; fixed-amount offers only in the main country.
+- [since 3.3.0] A country's own texts, home page, slider and assistant information, when switched on, follow that country.
+- [since 3.3.0] Offers: a percentage offer applies in every country it runs in; a fixed-amount offer only where that country's amount is typed; an offer limited to chosen countries does not exist elsewhere (`offers-and-coupons.md` §1).
+- Before 3.3.0: percentage offers apply everywhere; fixed-amount offers only in the main country.
 - The old PHP checkout sells in the main country only. (Not verified which checkout a given store uses; check with the merchant before promising checkout in another market.)
 
 ## 6. Checks before a multi-country task

@@ -1,6 +1,6 @@
 # Dashboard, reports and the AI tools
 
-Checked for skill 2.1.0 against the platform source of release NEXT-RELEASE, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). Labels are «Arabic / English». Classes as in `settings-tree.md`.
+Checked for skill 2.1.0 against the platform source of release 3.3.0, in code, not in a signed-in session. Parts marked with a release exist only from that release on (`SKILL.md` §6). Labels are «Arabic / English». Classes as in `settings-tree.md`.
 
 ## 1. Dashboard — `/{locale}/admin`
 
@@ -28,7 +28,7 @@ Title «المساعد الذكي», tabs «الإعدادات» and «الإح�
 
 Store information must come from the merchant (rule 5 of SKILL.md: never invent policies, delivery times or warranties). The agent may draft entries from what the merchant wrote and show them before saving.
 
-## 2b. [since NEXT-RELEASE] Store information per country (stores serving two or more countries)
+## 2b. [since 3.3.0] Store information per country (stores serving two or more countries)
 
 In the «معلومات المتجر» card a picker «الدولة / Country»: «عام / General» plus each served country (main marked «الرئيسية»), with the line ««عام»: المعلومات التي يجيب منها المساعد عملاء كل دولة لم تُفعَّل لها معلومات خاصة.» and, when some have their own, «دول لها معلومات خاصة: {names}.». Shown only while two or more countries are served and the database has the update (otherwise «معلومات المتجر لكل دولة تحتاج تحديث قاعدة البيانات. تعمل المعلومات العامة كالمعتاد.»). «عام» is the usual page.
 
@@ -52,7 +52,7 @@ Shown with the AI licence while the store is open. Panel «مساعد المتج
 
 Read only, no provider cost. Title «إحصاءات المساعد الذكي». Periods «اليوم», «آخر 7 أيام», «آخر 30 يوماً». Conversations, replies, hand-offs, errors, speed, tools used, daily trend, and the unanswered questions («أسئلة لم يجب عنها»; stored without the customer's identity, kept 30 days). Per question: «أضف إلى معلومات المتجر» (prefills an entry on the settings tab; R, saving it changes the assistant), «فتح المحادثة», «تجاهل» (R, no confirmation).
 
-[since NEXT-RELEASE] In a multi-country store a question shows **once per store-information list**, each card with its own add and dismiss: «الدولة / Country» (the countries it was asked in; «غير معروفة» / "Unknown" for questions without a country, which belong to General) and «تُضاف الإجابة إلى / Answer goes to»: «معلومات {c}» for a country whose own list is on, else «المعلومات العامة». The add button is then «أضفها إلى معلومات {c}» / "Add to the information for {c}" (opens that country's card) or «أضف إلى معلومات المتجر» (General). Saving the entry with an answer removes the question from that list only.
+[since 3.3.0] In a multi-country store a question shows **once per store-information list**, each card with its own add and dismiss: «الدولة / Country» (the countries it was asked in; «غير معروفة» / "Unknown" for questions without a country, which belong to General) and «تُضاف الإجابة إلى / Answer goes to»: «معلومات {c}» for a country whose own list is on, else «المعلومات العامة». The add button is then «أضفها إلى معلومات {c}» / "Add to the information for {c}" (opens that country's card) or «أضف إلى معلومات المتجر» (General). Saving the entry with an answer removes the question from that list only.
 
 ## 5. Writing and translation helpers
 
