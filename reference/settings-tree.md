@@ -8,7 +8,7 @@ Each field and button has a class:
 - **R (restricted):** never change it through this skill. Secrets, credentials, licence and plan, updates, staff, two-factor and passkeys, mailbox passwords, and the OTP key.
 - **O (owner only):** never change it. The copyright line is fixed platform text, and release promote and publish belong to the platform owner.
 
-Before any setting change, check §7. Some buttons act at once and cannot be undone.
+Before any setting change, check §19: some actions are forbidden without an explicit order, and some act at once and cannot be undone.
 
 ## 1. The hub
 
@@ -117,7 +117,7 @@ Title «الدول المسموحة / Allowed countries». Save: «حفظ / Save
 - اسم العملة الظاهر / Currency label shown to customers (60 characters)
 - مفعلة / Active
 - payment flags: تحويل بنكي / Bank transfer, الدفع عند الاستلام / Cash on delivery, بوابة الدفع / Payment gateway, الاستلام من الفرع / Store pickup
-- buttons: حفظ / Save, «اجعلها الدولة الرئيسية / Make it the main country», «اجعلها سوقًا / Make it a market», أعلى / Up, أسفل / Down, **«إيقاف السوق / Stop market» (DANGER, see §7)**
+- buttons: حفظ / Save, «اجعلها الدولة الرئيسية / Make it the main country», «اجعلها سوقًا / Make it a market», أعلى / Up, أسفل / Down, **«إيقاف السوق / Stop market» (forbidden for this skill, see §19)**
 
 ## 7. Customer sign-up and sign-in — `/{locale}/admin/settings/customer-sign-in`
 
@@ -196,25 +196,25 @@ Cities, areas and fees. Not a settings screen, but the merchant may change them 
 - Digital (`/admin/digital`, M): shows the switch's notice; the switch itself is in §2.
 - Online (`/admin/online`): read only.
 - Pages (`/admin/pages`, M): delete asks for confirmation.
-- Customers (`/admin/customers`, M): delete asks «تأكيد حذف العميل وكل بياناته؟ لا يمكن التراجع.» **DANGER**: never delete a customer through this skill.
+- Customers (`/admin/customers`): **forbidden for this skill.** Never open to change, delete, block or message a customer. Delete asks «تأكيد حذف العميل وكل بياناته؟ لا يمكن التراجع.»
 
-## 19. Danger list
+## 19. Forbidden without an explicit order
 
-These act without the confirmation you might expect. Do not press them unless the merchant names them in the same message:
+Forbidden unless the merchant gives an explicit order in the same message, naming the action and its target:
 
-1. «إغلاق المتجر للصيانة» (no confirmation; orders pause).
-2. «إيقاف السوق» (see below).
-3. «مسح الكل» in live chat (no confirmation).
-4. Disabling two-factor (no confirmation).
-5. «حذف شعار الفاتورة» tick box (applied at Save).
-6. «×» on a store country chip (list only; no confirmation).
-
-**Stop market, data loss:** the screen says the country's prices and quantities are kept, but the server deletes the country's market row. The currency and the payment flags of that country are lost with it. Before any stop, tell the merchant this and get an explicit yes in the same message. Do not assume the prices come back when the market is made a market again.
+1. Stopping a market («إيقاف السوق»). **Stop market also deletes that country's market row on the server**, so its currency and payment flags are lost, although the screen says the prices are kept. Never stop a market through this skill.
+2. Any change to a customer: changing, deleting, blocking or messaging them (`/admin/customers`, and the customer's own page).
+3. Closing the store for maintenance («إغلاق المتجر للصيانة»): no confirmation, and new orders pause.
+4. Purging live chat («مسح الكل»): no confirmation, and every conversation is deleted.
+5. Disabling two-factor sign-in: no confirmation.
+6. Removing the invoice logo (tick box, applied at Save).
+7. Removing a store country with its «×» chip. It changes only the list, but the merchant should still decide it.
 
 ## 20. Rules for settings changes
 
 1. Change only the M fields the merchant names, to the values they give. If the request is vague, ask.
 2. Never change an R or an O item, and never type a secret, a password or a code. Ask the merchant to do it in the panel.
-3. Confirm the exact value back to the merchant before saving, unless they gave it word for word.
-4. After saving, reload the screen and check the value, then check the storefront if the setting shows there.
-5. Report every setting you changed, its old and new value, and anything you did not check.
+3. Never do an action from §19 unless the merchant gives an explicit order in that message. Silence, a general request to finish the job, or a similar action on another item is not an order.
+4. Confirm the exact value back to the merchant before saving, unless they gave it word for word.
+5. After saving, reload the screen and check the value, then check the storefront if the setting shows there.
+6. Report every setting you changed, its old and new value, and anything you did not check.
