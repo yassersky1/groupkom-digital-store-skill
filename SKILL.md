@@ -5,7 +5,7 @@ description: Add or update physical products in a Store-platform-core store thro
 
 # Store product entry
 
-> **Skill version 1.1.0** (2026-11-30; changelog at the end). **Version:** matches the Pro release 3.2.0 source (store-platform-core commit `12b18d0`, branch `dev/server`, 2026-11-30). Release 3.2.0 was suggested, not yet published: the last published release on that date was 3.1.3. If the panel differs from this skill, the panel wins; report the difference.
+> **Skill version 1.2.0** (2026-11-30; changelog at the end). **Version:** matches the Pro release 3.2.0 source (store-platform-core commit `12b18d0`, branch `dev/server`, 2026-11-30). Release 3.2.0 was suggested, not yet published: the last published release on that date was 3.1.3. If the panel differs from this skill, the panel wins; report the difference.
 
 Enter physical products into a store on this platform the way the merchant would: through the control panel, screen by screen, field by field, in Arabic and English. Digital products have their own screens and are out of scope unless the merchant asks for them.
 
@@ -16,11 +16,12 @@ Read only the reference you need:
 - `reference/rules.md`: images, prices and markets, versions (specifications), options and add-ons, linked products, Excel import, storefront check.
 - `reference/sliders-banners.md`: the home slider (designer and older form), the super-design banners and block types, the offers strip, the announcement bar, category banners, scheduling, and the steps to enter a slide or a banner.
 - `reference/settings-tree.md`: every settings screen and field, each marked merchant, restricted or owner-only, plus the buttons that act without confirmation.
+- `reference/pages-and-contacts.md`: the store's pages (system pages, the contact-us page, page links in the footer), every contact detail with where it is typed and where it shows, and the per-country contact switches.
 
 ## 1. Hard rules
 
 1. Work only through the control panel of the store the merchant names. Never touch the database, server files, configuration or secret files, or another store.
-2. Stay inside the scope the merchant named. Products are the default. Sliders and banners (`reference/sliders-banners.md`) and settings (`reference/settings-tree.md`) are in scope only when the merchant names the exact change. In settings, change only the fields the tree marks as merchant fields, and never a restricted or owner-only one. Never type a secret, password or code. Never touch staff, licence, updates, or the copyright line (it is fixed platform text).
+2. Stay inside the scope the merchant named. Products are the default. Sliders and banners (`reference/sliders-banners.md`) and settings (`reference/settings-tree.md`), pages and contact details (`reference/pages-and-contacts.md`) are in scope only when the merchant names the exact change. In settings, change only the fields the tree marks as merchant fields, and never a restricted or owner-only one. Never type a secret, password or code. Never touch staff, licence, updates, or the copyright line (it is fixed platform text).
 3. Forbidden without an explicit order from the merchant, in that message: stopping a market; touching any customer (changing, deleting, blocking, or messaging them); purging live chat; closing the store for maintenance; disabling two-factor. "Explicit order" means the merchant names the action and the target. Silence, a general request to "finish the job", or a similar action on another item is not an order.
 4. Never invent facts. Names, prices, sizes, materials, origin, warranty or any health or medical claim come from the merchant or from the product's own data. A description you draft from what the merchant gave you is marked as a draft in your report.
 5. An unknown main price is never saved. The panel turns an empty main price into 0.00, which would sell the product for free, so ask the merchant first. Price 0 is only for a product the merchant says has no price. An empty price in another market is correct: it means "not sold there" (see `rules.md` §3).
@@ -63,5 +64,6 @@ Say clearly what you did not verify.
 
 ## Changelog
 
+- **1.2.0** (2026-11-30): added `reference/pages-and-contacts.md`: the pages (system pages cannot be deleted or renamed; hiding «تواصل معنا» removes the contact page, the top-bar contact and the invoice's contact details), every contact detail with its typed place and where it shows, and the per-country contact switches (an empty field is hidden in a country with its own contacts, with no fallback). Matched to the Pro release 3.2.0 source (`12b18d0`).
 - **1.1.0** (2026-11-30): added `reference/sliders-banners.md` (home slider, super-design banners, offers strip, announcement bar, category banners, scheduling) and `reference/settings-tree.md` (every settings screen with merchant, restricted and owner-only classes). Scope rules: sliders, banners and settings only on the merchant's named change; forbidden without an explicit order: stopping a market, touching any customer, changing or deleting an existing product, closing the store for maintenance, purging live chat, disabling two-factor. Matched to the Pro release 3.2.0 source (`12b18d0`).
 - **1.0.0** (2026-11-30): first full product version. Price rule corrected: an unknown main price is never saved, because the panel stores an empty main price as 0.00. Added `reference/ui-tree.md`, `reference/fields.md` and `reference/rules.md`.
