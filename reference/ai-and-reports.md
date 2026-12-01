@@ -6,6 +6,8 @@ Checked for skill 2.1.0 against the platform source of release 3.3.0, in code, n
 
 Read only, fixed period of the last 30 days (no period choice, no export). Cards: revenue, orders and average order with "vs previous period"; «بانتظار الإجراء» (links to orders); daily revenue and orders charts («عرض البيانات كجدول» shows the numbers as a table); «توزيع حالات الطلبات»; «صحة المخزون»; customers, new customers, online now; «أحدث الطلبات» (6); «الأكثر مبيعاً» (5); «معلومات النظام».
 
+- [since NEXT-RELEASE] «معلومات النظام» also shows the disk that holds the store's files: «المساحة المستخدمة / Disk used» (used of total, with the percentage and a bar) and «المساحة المتاحة / Disk free». When free space is under 10 % of the disk or under 2 GB, both rows turn amber and the free row adds «المساحة منخفضة / low space». When the server cannot read the disk, one row «مساحة القرص / Disk space» says «غير متاحة / Not available»; that is not an error in the store. Read only: report the figures (and the warning) to the merchant when asked or when the warning shows; never delete pictures, products, files or anything else to free space, and do not guess a cause. Freeing space or a larger disk is for the merchant and their host.
+
 For a report the merchant asks for ("sales this month", "best sellers"), read these cards and tables, say the period is the last 30 days, and do not compute figures the panel does not show. For other periods, count from the orders list and say it was counted by hand.
 
 Other read-only sources: inventory (`ui-tree.md` §8, «تصدير Excel» downloads the stock list), online now (`orders-and-customers.md` §7), AI insights (§4).

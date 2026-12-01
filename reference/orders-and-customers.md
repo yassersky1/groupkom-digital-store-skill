@@ -7,6 +7,7 @@ Checked against the platform source `12b18d0` (dev/server, 2026-11-30), in code,
 ## 1. Orders list — `/{locale}/admin/orders`
 
 - Title «الطلبات / Orders» (sidebar group «المبيعات»).
+- [since NEXT-RELEASE] Card **«استقبال الطلبات من الموقع / Take orders from the site»** above the filters: one switch and «حفظ / Save». ON (the default) = customers complete orders on the site and in the app. OFF = customers still see products and their cart, but completing an order shows «الطلب عبر الموقع غير متاح في هذا المتجر حالياً»; earlier orders are not touched. The line under the switch tells the state: on, off, «مقفل من إدارة المنصة» (the platform locked orders: the switch cannot turn them on; tell the merchant to contact the platform), «بانتظار تجهيز تقني» (a technical step is missing: contact support) or «يلزم تحديث قاعدة البيانات» (the switch is greyed out; orders are taken as usual). Changing the switch is **R**: it stops or restarts sales for every customer at once. Notices «تم تفعيل استقبال الطلبات.» / «تم إيقاف استقبال الطلبات.».
 - Filters (one form): search «بحث» (order number, reference, customer name, e-mail, phone, first product name, payment method, status; no length limit); status «كل الحالات» or one status (§3); source «طلبات المتجر / Store orders» (default), «طلبات رقمية / Digital orders», «الكل / All»; «كل طرق الاستلام» / «توصيل / Delivery» / «استلام من المتجر / Store pickup» / «رقمي (بدون شحن)». Buttons «بحث», «إعادة تعيين».
 - No date, country or payment filter; no sort control (newest first); no export; no bulk action.
 - Columns: «رقم الطلب» (`#S{id}` store, `#D{id}` older digital orders), «العميل», «المنتج» (first item), «الدفع» (the raw method key), «الإجمالي» (amount · currency · country), «الحالة», «التاريخ», «الإجراءات».
@@ -94,7 +95,7 @@ Read only. «المتواجدون الآن»: visitors of the last 15 minutes, �
 
 ## 8. Error texts
 
-`validation` «تعذر تنفيذ العملية.», `not_found` «العنصر غير موجود.», `insufficient_digital_codes` «لا يوجد عدد كافٍ من الأكواد المتاحة.», `send_failed` «تعذر إرسال الفاتورة حالياً.», `update_failed` «تعذر تحديث الحالة.», `password_too_short` «كلمة المرور يجب أن تكون 6 أحرف على الأقل.», `unauthorized` «انتهت الجلسة.», `csrf` «طلب غير صالح.».
+`validation` «تعذر تنفيذ العملية.», `not_found` «العنصر غير موجود.», `insufficient_digital_codes` «لا يوجد عدد كافٍ من الأكواد المتاحة.», `send_failed` «تعذر إرسال الفاتورة حالياً.», `update_failed` «تعذر تحديث الحالة.», `password_too_short` «كلمة المرور يجب أن تكون 6 أحرف على الأقل.», `unauthorized` «انتهت الجلسة.», `csrf` «طلب غير صالح.». [since NEXT-RELEASE] `orders_switch_schema_required` «يلزم تحديث قاعدة البيانات قبل استخدام هذا المفتاح. تواصل مع الدعم الفني.».
 
 ## 9. Typical tasks
 
@@ -102,3 +103,4 @@ Read only. «المتواجدون الآن»: visitors of the last 15 minutes, �
 - "Mark order S123 as delivered": confirm with the merchant that the customer will get the invoice e-mail (and codes on WhatsApp if any), then set «تم التسليم» on that order only, read the notice, report.
 - "Cancel order S123": set «ملغي». Tell the merchant that stock is not returned and no money is refunded by the panel.
 - "Resend the invoice": only on order; press «إرسال فاتورة» once.
+- [since NEXT-RELEASE] "Stop taking orders for now" / "Open orders again": only on the merchant's explicit order. On «الطلبات» turn «استقبال الطلبات من الموقع» off (or on), press «حفظ», read the notice and the state line, report. If the line says «مقفل من إدارة المنصة», do not try again: report that the platform locked orders.

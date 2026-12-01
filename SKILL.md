@@ -5,7 +5,7 @@ description: Operate a merchant's store on the Store-platform-core platform (Gro
 
 # Store control panel (Store-platform-core)
 
-> **Skill version 2.2.0** (2026-11-30). Always work from the newest version of this skill, taken from its original source, https://github.com/yassersky1/groupkom-digital-store-skill : check it at the start of every session and drop any older copy. If the panel still differs from the newest skill, the panel wins: stop, report, ask.
+> **Skill version 2.5.0** (2026-12-01). Always work from the newest version of this skill, taken from its original source, https://github.com/yassersky1/groupkom-digital-store-skill : check it at the start of every session and drop any older copy. If the panel still differs from the newest skill, the panel wins: stop, report, ask.
 
 Work in the store's control panel as the merchant would: through the browser, screen by screen, in Arabic and English. Read this file whole, then only the reference the task needs.
 
@@ -99,18 +99,19 @@ A heading, bullet or row that starts with `[since 3.2.0]`, `[since 3.3.0]` or `[
 | 3.1.3 | older release; the baseline of this skill |
 | 3.2.0 (source `12b18d0`) | contact channels per country; «أيقونة المتجر» as the browser-tab icon |
 | 3.3.0 (source `1d8a815`) | coupons redeemed at checkout (switch «كوبونات الخصم»), with countries per coupon; free text per country; offers per country; home page and slider per country; the assistant's store information per country; release notes on «حول»; the skill card on «حول»; «المتواجدون الآن» working on installed stores |
-| NEXT-RELEASE (the release after 3.3.0) | nothing yet |
+| NEXT-RELEASE (the release after 3.3.0) | «استقبال الطلبات من الموقع» switch on the orders page; disk space (used, free, low-space warning) in the dashboard's «معلومات النظام»; new-order WhatsApp alert in Arabic and English, with the order link, 20–30 s apart |
 
 Read the installed version on «حول» → «الإصدار المثبّت». A screen, field or rule marked with a release newer than the store's does not exist there yet: do not look for it; tell the merchant the store needs an update.
 
 ## Changelog
 
+- **2.5.0** (2026-12-01): minor: new-order alert to manager and staff: Arabic then English, order link, one per number, 20–30 s apart (`messaging-and-mail.md` §1b).
+- **2.4.0** (2026-12-01): minor: the dashboard's «معلومات النظام» shows the disk space of the store's files, marked `[since NEXT-RELEASE]` (`ai-and-reports.md` §1): the rows, the low-space warning; the agent only reports it and never deletes anything to free space.
+- **2.3.0** (2026-12-01): minor: the «استقبال الطلبات من الموقع» switch on «الطلبات» (R), its states, notices and error, marked `[since NEXT-RELEASE]` (`orders-and-customers.md` §1, §8, §9).
 - **2.2.0** (2026-11-30): service terms: what a store must not publish, and the one-notice rule for a doubtful name (rule 10, `operating-the-panel.md` §12).
 - **2.1.1** (2026-11-30): release 3.3.0 is published: its parts are marked `[since 3.3.0]`; no rule changed.
 - **2.1.0** (2026-11-30): minor: new screens and fields, marked `[since 3.3.0]` (§6), older rules kept for older releases: per-country texts (`settings-tree.md` §2b), offer countries, home page and slider per country, the assistant's store information per country, release notes and the skill card on «حول», the "cannot be edited now" notice, the «المتواجدون الآن» note, coupons redeemed at checkout (switch «كوبونات الخصم») with uses per customer and a start date; «استخدام أكواد» no longer puts codes in the page address; sign-in attempt limits (`login_locked`, `login_unavailable`), the passkey user-name hint and the shared authenticator-code limit; per-country contacts and the tab icon marked `[since 3.2.0]`. Creating or editing a coupon is now R (was M). Corrected: the "merchant's rule" to convert missing market prices from a central-bank rate is removed (never convert on your own; only under a policy the merchant approves for named markets); adding codes and «استخدام أكواد» are now O (codes go into the page address); rule 4 separates authentication secrets, digital inventory codes and coupon codes; coupon statements checked against the coupon batch. **Renamed from `store-product-entry` to `groupkom-store-admin`**: remove the old `store-product-entry` folder and install this one.
 - **2.0.2** (2026-11-30): always the newest skill from its original source; drop older copies (§6).
 - **2.0.1** (2026-11-30): first form of the newer-skill check; 2.0.x matches release 3.2.0.
 - **2.0.0** (2026-11-30): the skill now covers the whole control panel, not only product entry (major: the scope, the trigger description and the hard rules changed). Added eleven references and the classes M / R / O (`settings-tree.md`); many labels and rules corrected from the source.
-- **1.2.0** (2026-11-30): added `reference/pages-and-contacts.md`.
-- **1.1.0** (2026-11-30): added `reference/sliders-banners.md` and `reference/settings-tree.md`; forbidden-without-order list.
-- **1.0.0** (2026-11-30): first full product version: `ui-tree.md`, `fields.md`, `rules.md`; empty main price rule.
+- Older entries (1.x): `reference/changelog.md`.
