@@ -7,6 +7,7 @@ Checked against the platform source `12b18d0` (dev/server, 2026-11-30), in code,
 ## 1. Orders list — `/{locale}/admin/orders`
 
 - Title «الطلبات / Orders» (sidebar group «المبيعات»).
+- [since NEXT-RELEASE] A red number next to «الطلبات» in the sidebar = orders waiting for action, store and digital, the same on every device (label «N طلبات بانتظار إجراء» / "N orders waiting for action"; at most «99+»): «بانتظار الموافقة», «مدفوع», and «بانتظار الدفع» unless the order is an unpaid online payment. Opening the list does not lower it; any status change out of those (for example «قيد المعالجة», «تم التسليم», «ملغي») does. Never change a status only to clear the number. New-order alerts: `operating-the-panel.md` §3.
 - [since NEXT-RELEASE] Card **«استقبال الطلبات من الموقع / Take orders from the site»** above the filters: one switch and «حفظ / Save». ON (the default) = customers complete orders on the site and in the app. OFF = customers still see products and their cart, but completing an order shows «الطلب عبر الموقع غير متاح في هذا المتجر حالياً»; earlier orders are not touched. The line under the switch tells the state: on, off, «مقفل من إدارة المنصة» (the platform locked orders: the switch cannot turn them on; tell the merchant to contact the platform), «بانتظار تجهيز تقني» (a technical step is missing: contact support) or «يلزم تحديث قاعدة البيانات» (the switch is greyed out; orders are taken as usual). Changing the switch is **R**: it stops or restarts sales for every customer at once. Notices «تم تفعيل استقبال الطلبات.» / «تم إيقاف استقبال الطلبات.».
 - Filters (one form): search «بحث» (order number, reference, customer name, e-mail, phone, first product name, payment method, status; no length limit); status «كل الحالات» or one status (§3); source «طلبات المتجر / Store orders» (default), «طلبات رقمية / Digital orders», «الكل / All»; «كل طرق الاستلام» / «توصيل / Delivery» / «استلام من المتجر / Store pickup» / «رقمي (بدون شحن)». Buttons «بحث», «إعادة تعيين».
 - No date, country or payment filter; no sort control (newest first); no export; no bulk action.
@@ -79,6 +80,7 @@ Messages after a change: «تم تحديث الحالة.» or «تعذر تحد�
 
 - «تنزيل فاتورة» downloads `INV-S{id}.html`; «تنزيل PDF» downloads `INV-S{id}.pdf`. Store orders only. The invoice language follows the panel language. The invoice keeps the store details of the day it was first issued.
 - **«إرسال فاتورة» (R, outward)** e-mails the invoice to the order's customer: the summary, the invoice, and the delivered digital codes in plain text. It needs the store's e-mail set up. It can be sent again and again: send once, only on order. Messages: «تم إرسال الفاتورة.» / «تعذر إرسال الفاتورة حالياً.».
+- [since NEXT-RELEASE] The invoice logo is the store logo «أيقونة المتجر»; without one the invoice shows the store name. An invoice first issued with a logo keeps that logo.
 - Downloading an invoice is allowed (M) when the merchant asks for it; it contains the customer's data, so hand it only to the merchant.
 
 ## 5. Deleting an order (R, DANGER)

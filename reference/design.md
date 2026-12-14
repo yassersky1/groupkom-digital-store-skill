@@ -22,7 +22,7 @@ Design changes are what every visitor sees. Before saving, tell the merchant wha
 
 The design sections appear in the Settings hub only while the active design has settings there (only `super` has). Opened directly under another design they show «لا توجد إعدادات في هذا القسم لتصميم متجرك الحالي.».
 
-**The logo** is «أيقونة المتجر» on General settings. [since 3.2.0] It is also the browser-tab icon.
+**The logo** is «أيقونة المتجر» on General settings. [since 3.2.0] It is also the browser-tab icon. [since NEXT-RELEASE] It is also the invoice logo.
 
 The header hint «الشعار نفسه يُرفع من صفحة الهوية البصرية.» is wrong: there is no logo field on the visual identity page.
 
@@ -112,7 +112,7 @@ Errors: `invalid_design_settings` «إحدى القيم غير صالحة. را�
 - **«عرض المنتج»**: «مكان الصور المصغّرة» («أسفل الصورة» default, «بجانب الصورة»); «عند الضغط على الصورة» («ملء الشاشة» default, «تكبير في مكانها»); «شريط الشراء الثابت» («متوقف», «الهاتف فقط» default, «الكمبيوتر فقط», «الكل»); «طيّ الوصف الطويل خلف «اقرأ المزيد»» (on).
 - **«صندوق العرض»** (only on products with an offer): «إظهار صندوق العرض» (off), «نص العرض» (160, one line, both languages), «لون الصندوق» («لون الشارة», «لون الروابط», «لون النجاح», «لون التنبيه»), «ما يُعرض من التوفير» («المبلغ والنسبة», «المبلغ فقط», «النسبة فقط», «بدون»).
 - **«مراجعات العملاء المكتوبة»**: «استقبال المراجعات المكتوبة وعرضها في صفحة المنتج» (on); «نشر المراجعات الجديدة»: «بعد موافقتي» (default) or «فوراً». The list «عرض المراجعات» has «نشر», «إخفاء», «حذف» per review: publishing or hiding a customer's review is R; deleting is R and DANGER. Never write a review yourself.
-- **«بطاقة المنتج»**: switches «إظهار نسبة الخصم على المنتجات المخفّضة», «إظهار الوسوم الترويجية (مثل «إصدار محدود»)», «إظهار العلامة التجارية», «إظهار التقييم عندما يكون للمنتج تقييمات» (all on); «زر «أضف إلى السلة»» («زر كامل», «أيقونة», «يظهر عند المرور»); «عرض صورة المنتج» («الصورة كاملة» default, «ملء المربع»); «وسم «جديد» تلقائياً لأحدث المنتجات» (0–48, 0 = off). The promo tags themselves are set on each product's edit page (text 24).
+- **«بطاقة المنتج»**: switches «إظهار نسبة الخصم على المنتجات المخفّضة», «إظهار الوسوم الترويجية (مثل «إصدار محدود»)», «إظهار العلامة التجارية», «إظهار التقييم عندما يكون للمنتج تقييمات» (all on); «زر «أضف إلى السلة»» («زر كامل», «أيقونة», «يظهر عند المرور»); «عرض صورة المنتج» («الصورة كاملة» default, «ملء المربع») — `[since NEXT-RELEASE]` this choice is gone: product pictures always fill their square edge to edge (cropped from the centre, never stretched), on the card and on the product page; tell the merchant to upload square pictures (1:1) so nothing important is cut; «وسم «جديد» تلقائياً لأحدث المنتجات» (0–48, 0 = off). The promo tags themselves are set on each product's edit page (text 24).
 
 The product edit page under `super` also has «الوصف المفصّل» (long description).
 

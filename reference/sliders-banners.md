@@ -102,7 +102,7 @@ Title «أقسام الصفحة الرئيسية / Home page blocks». Once the 
 | تسوق حسب التصنيف / Shop by category | 3 | up to 8 category tiles |
 | دوائر الصور / Image circles | 4 | up to 16 pictures with a name and link |
 | القصص / Stories | 2 | up to 20 stories, each a cover with an optional video («الغلاف والفيديو»), a story title (60) and an optional linked product; a picture story shows 3 to 15 seconds |
-| شرائح العرض / Slideshow | 1 | shows the slides of the Sliders screen (§2) |
+| شرائح العرض / Slideshow | 1 | shows the slides of the Sliders screen (§2); `[since NEXT-RELEASE]` it spans the whole screen width: side margin 0 = touching the screen edges, «page» width = the width of the other blocks |
 | brands, digital products, featured products, latest products, offers, store sections | 1 each | lists; no pictures to enter |
 | product carousel 12, testimonials 3, FAQ 3, features 4 | as shown | text and lists |
 
@@ -124,15 +124,18 @@ Title «أقسام الصفحة الرئيسية / Home page blocks». Once the 
 | مكان النص بالارتفاع / Text position up and down | top, middle (default), bottom | |
 | حجم العنوان / Title size, حجم السطر الثاني / Second-line size | small, medium (default), large, xlarge | |
 | لون النص / Text colour | empty = theme colour | |
+| [since NEXT-RELEASE] لا يتوقف الفيديو عند لمس الشاشة / Do not pause the video when the screen is touched | off (default) | only for a video banner. No play or pause button is ever shown on the video. With a link, a touch opens the link. Without a link: off = a touch pauses and plays again; on = a touch changes nothing |
 
 Input over a length or count limit is refused with the field named; nothing is cut.
+
+[since NEXT-RELEASE] A banner with a link opens it when tapped even without a description; before NEXT-RELEASE a wide banner or a two-banner tile with a link but no «وصف الصورة» (and, for the wide banner, no title or second line) did not open its link, so on an older store fill the description. The link is a store path starting with `/` (e.g. `/ar/offers`) or an `https://` address; anything else is refused. [since NEXT-RELEASE] A link to the store's own address (its full `https://` address, or a path) opens in the same tab; a link to another site opens in a new tab. A store path is still the simplest choice.
 
 ### 3d. Other block fields worth knowing
 
 - **Product with banner**: product (needed), picture or video (needed), format large (default) or small, side start or end, title (80), button text (30), a panel or no panel behind the title, text colour.
 - **Offer slider**: per slide: picture (a slide with neither picture nor video is skipped), phone video (optional), title (80), subtitle (160), button (30), «تظهر من / Shows from» and «تظهر حتى / Shows until». Block: autoplay 0 to 20 seconds (default 6), standard or tall height, text position, panel, veil or none behind the text, text colour.
 - **Countdown**: title (80), text (240), button (30), link, background picture and phone background picture (optional), «ينتهي في / Ends at», after the end: hide (default) or show a message (160).
-- **Two banners**: first picture (needed), its caption (60), second picture, its caption (60).
+- **Two banners**: first picture (needed), its caption (60), second picture, its caption (60). [since NEXT-RELEASE] «مقاس كل بانر على الكمبيوتر / Size of each banner on a computer» and «مقاس كل بانر على الجوال / Size of each banner on a phone» (default 653 × 494; each number 100 to 4000 px; computer ratio 1:2 to 4:1, phone ratio 1:2 to 2.5:1): the picture's width and height; each banner always takes half the row and this shape, so the two stay side by side on phones too and never run off the screen. Before NEXT-RELEASE the two banners stack on phones and have no size fields.
 - **Category tiles**: title (80); up to 8 tiles, each a category, an optional picture and an optional other name (40).
 - **Image circles**: title (80); size large or small; up to 16 items with a picture, a name (40) and a link.
 - **Stories**: title (80); «مدة القصة المصوّرة» 3 to 15 seconds (default 6) for picture stories; up to 20 items, each a cover and video, a title (60) and a linked product.

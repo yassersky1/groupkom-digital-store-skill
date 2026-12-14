@@ -32,6 +32,7 @@ Sign-in errors (`?error=`): `invalid` «بيانات الدخول غير صحي�
 - Every admin page starts with `/ar/admin` or `/en/admin`. Arabic pages are right to left. The screens are the same in both languages.
 - Language switch: the links «عربي» / «English» in the top bar (group «تبديل اللغة»). They keep the page and its query, not the `#` part.
 - Top bar: «المساعد» (merchant assistant, only with the AI licence; `ai-and-reports.md` §3), «معاينة المتجر / View Store» (opens the storefront in a new tab), the language links, the user name, «أمان الحساب», «خروج / Sign out».
+- [since NEXT-RELEASE] New-order alert: the top bar has «تنبيهات الطلبات / Order alerts» (a bell). While the panel is open, a new order plays a sound, shows a red box «طلب جديد / New order» (or «طلبات جديدة (N)») with «عرض الطلب» / «عرض الطلبات» and «إغلاق», and, if the browser allows it, a system notification. An order paid online alerts only once its payment is confirmed (an unpaid one never does); bank-transfer and cash-on-delivery orders alert when placed. The red box's «عرض الطلبات» opens the list with every kind of the new orders. A red number next to «الطلبات» in the sidebar (a red dot on «القائمة» on a phone) counts the orders waiting for action, the same on every device (`orders-and-customers.md` §1); opening a list does not lower it, acting on an order does. The bell's switch, «تجربة الصوت» and «السماح بإشعارات المتصفح» are the merchant's choice for his own browser: an agent never changes them. The red box only says an order arrived; handle the order only as the task asks (`orders-and-customers.md`).
 - Sidebar: groups «عام», «الكتالوج», «رقمي», «المبيعات», «المحتوى», «التشغيل», «الإعدادات», «النظام». It can be folded («طي القائمة» / «توسيع القائمة»); on a phone it is a drawer («القائمة» / «إغلاق»). Items the licence or a switch turns off are missing (for example «رقمي» while digital products are off, «الموظفون» without the staff feature).
 - A closed licence leaves only «حول / About»: report it, do nothing else.
 - Some screens show a plan panel instead of their content (AI settings, AI insights, live chat, employees need Pro). Report it; buying a plan is the merchant's step.
@@ -78,7 +79,6 @@ Only five screens warn before leaving with unsaved edits: General settings, Visu
 | Invoice logo | PNG, JPEG, WebP | not stated | none given |
 | Product video | MP4 (H.264), sound removed | 30 MB, 15 s, 5 per product | 4:5, 1080 × 1350 |
 | Slider video | MP4 or MOV | 30 MB, 60 s | — |
-| Live-chat reply picture | JPG, PNG, WebP, HEIC | 5 MB | — |
 
 The server re-encodes pictures to WebP (longest side 2400 px). A shape warning (more than 8 % off the frame) never blocks. Prepare files in a scratch folder, never in the merchant's originals.
 

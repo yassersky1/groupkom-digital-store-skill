@@ -50,6 +50,7 @@ Title: إعدادات المتجر / Store settings.
 | المنطقة الزمنية للمتجر / Store time zone | `store_timezone` | M | yes (default Asia/Riyadh; needs a database update) |
 
 - [since 3.2.0] «أيقونة المتجر» is also the browser-tab icon.
+- [since NEXT-RELEASE] «أيقونة المتجر» is also the logo on every invoice (HTML, PDF, e-mail). Changing it changes the header, the tab icon and newly issued invoices together: say so to the merchant.
 
 **Home sections order** — heading «واجهة المتجر / Storefront sections» (M): drag, or «تحريك لأعلى / Move up» and «تحريك لأسفل / Move down». Each row has a «ظاهر / Published» switch: العلامات / Brands, العروض / Offers, المميزة / Featured, الأحدث / Latest, أقسام المتجر / Store sections. The digital row is fixed and links to the digital card. **Under the `super` design, once its home builder has been saved, this order no longer changes the home page**: use the builder (`sliders-banners.md` §3).
 
@@ -101,8 +102,8 @@ Page title «ألوان الواجهة / Storefront colors». Save: «حفظ ا�
 Title «علامة الفاتورة / Invoice branding». Save: «حفظ التغييرات / Save Changes».
 - لون الفاتورة الأساسي / Invoice primary colour (#RRGGBB, M)
 - لون الفاتورة الثانوي / Invoice secondary colour (#RRGGBB, M)
-- شعار الفاتورة / Invoice logo (PNG, JPEG or WebP, M)
-- حذف شعار الفاتورة / Remove invoice logo (tick box, R): applied at Save, no confirmation.
+- [since NEXT-RELEASE] No logo field. The screen says «شعار الفاتورة هو شعار المتجر نفسه («أيقونة المتجر» في الإعدادات العامة). إن لم يوجد شعار يظهر اسم المتجر.» / "The invoice logo is the store logo itself (the “Store icon” in General settings). Without a logo the store name is shown." To change the invoice logo, change «أيقونة المتجر» (§1). A logo uploaded here on an older release is no longer used.
+- Releases before NEXT-RELEASE only: شعار الفاتورة / Invoice logo (PNG, JPEG or WebP, M); حذف شعار الفاتورة / Remove invoice logo (tick box, R): applied at Save, no confirmation.
 
 ## 5. Social links — `/{locale}/admin/settings/social`
 
@@ -163,7 +164,7 @@ Every group and field is listed in `design.md` §3–§6.
 ## 9. Payments — `/{locale}/admin/payments` (mixed; full detail in `payments.md`)
 
 - **Options** (save «حفظ الخيارات / Save options»):
-  - R (they change checkout for customers; SKILL.md rule 3, `payments.md`): تحويل بنكي / Bank transfer, الدفع عند الاستلام / Cash on delivery, الاستلام من المتجر / Store pickup, الدفع الإلكتروني (مفتاح عام لكل المتجر) / Online payment (store-wide switch), كوبونات الخصم / Discount coupons, المحافظ / Wallets, PayPal.
+  - R (they change checkout for customers; SKILL.md rule 3, `payments.md`): تحويل بنكي / Bank transfer, الدفع عند الاستلام / Cash on delivery, الاستلام من المتجر / Store pickup, الدفع الإلكتروني (مفتاح عام لكل المتجر) / Online payment (store-wide switch), كوبونات الخصم / Discount coupons, المحافظ / Wallets ([since NEXT-RELEASE] hidden; the wallet way to pay is «التحويل إلى محفظة», `payments.md` §3c), PayPal.
   - العملة / Currency (`currency_name`, M)
   - مزود البوابة / Gateway provider (store-wide mode only, M)
 - **Bank** (save «حفظ البنك / Save bank», M): اسم البنك / Bank name, رقم الآيبان / IBAN, هاتف البنك / Bank phone.
@@ -225,7 +226,7 @@ Forbidden unless the merchant gives an explicit order in the same message, namin
 3. Closing the store for maintenance («إغلاق المتجر للصيانة»): no confirmation, and new orders pause.
 4. Purging live chat («مسح الكل»): no confirmation, and every conversation is deleted.
 5. Disabling two-factor sign-in: no confirmation dialog.
-6. Removing the invoice logo (tick box, applied at Save).
+6. Removing the invoice logo (tick box, applied at Save; releases before NEXT-RELEASE only).
 7. Removing a store country with its «×» chip. It changes only the list, but the merchant should still decide it.
 8. [since 3.2.0] Switching a country's own contacts on or off (`pages-and-contacts.md` §3).
 9. [since 3.3.0] Switching a country's own texts (§2b), home page or slider (`sliders-banners.md` §3e) or assistant's store information (`ai-and-reports.md` §2b) on or off, or starting it.
