@@ -42,6 +42,8 @@ The card «مهارة إدارة المتجر» / "Store management skill" shows
 
 All **O**. Profile «بيانات المدير» (e-mail, «اسم العرض للدردشة» 120, current password, authenticator code, «حفظ البيانات»); «تغيير كلمة المرور» (new password at least 8; signs out); «المصادقة الثنائية» (set up with «بدء إعداد التطبيق» and «تأكيد التفعيل», or **«تعطيل المصادقة الثنائية»: no confirmation dialog, needs password and code, signs out**); passkeys «الدخول السريع عبر Passkey» (add, list, «إلغاء» with a browser dialog).
 
+[since NEXT-RELEASE] When available, «حساب تطبيق الإدارة» shows the account email or «إنشاء حساب التطبيق». The merchant enters an address belonging to the store, a separate app password, and confirms the current dashboard identity. The manager's dashboard account and the app account have separate lifecycles. The merchant handles passwords and deletes their app account from its settings.
+
 The agent never opens these forms to act, never reads out a setup key or link, and never suggests turning two-factor off. If the merchant wants a change here, they do it themselves.
 
 ## 5. Sign-in pages
