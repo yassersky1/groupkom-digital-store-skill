@@ -21,6 +21,7 @@ Sidebar: «الإعدادات / Settings» → `/{locale}/admin/settings`. The h
 - one entry per design section, only for sections the active design uses (§4)
 - فاتورة المتجر / Invoice branding → `/admin/settings/invoice`
 - التواصل / Social → `/admin/settings/social`
+- [since NEXT-RELEASE] التسويق والتحقق / Marketing & verification → `/admin/settings/marketing` (§5b)
 - الدول / Countries → `/admin/settings/countries`
 - تسجيل العملاء / Customer sign-up → `/admin/settings/customer-sign-in`
 - البريد الإلكتروني / Email → `/admin/email` (R; `messaging-and-mail.md` §3)
@@ -121,6 +122,23 @@ Title «التواصل / Social links». [since 3.2.0] Shown with a country pick
 | تيك توك / TikTok | `social_tiktok` | 120 |
 
 [since 3.2.0] **Per-country form** — when a country is picked: the same fields for that country, with «حفظ / Save». An empty field is hidden in that country. Its own switch makes the country use its own contacts instead of the general ones.
+
+## 5b. [since NEXT-RELEASE] Marketing & verification — `/{locale}/admin/settings/marketing`
+
+Title «التسويق والتحقق / Marketing & verification». It proves to Meta and Google that the store's site belongs to the merchant: the store prints the code as a `<meta>` tag in the head of every storefront page (all designs, Arabic and English, also while closed for maintenance; never in the panel). The page says: «هذه الصفحة تضيف وسم التحقق فقط، ولا تثبّت أي تتبّع أو بكسل أو سكربت.» / "This page only adds the verification tag. It does not install any tracking, pixel or script." No pixel, events or analytics exist in the panel: never tell the merchant this page tracks visits or ads.
+
+Two cards, each with one input, «حفظ الرمز / Save code», the saved code shown under «الرمز المحفوظ / Saved code», and «إزالة الرمز / Remove code» while a code is saved:
+
+| Card | Where the merchant finds the code | Tag name |
+|---|---|---|
+| «تحقق ميتا (Meta) / Meta verification» | Meta Business settings → Brand safety → Domains → add the domain → meta-tag method | `facebook-domain-verification` |
+| «تحقق بحث Google (Search Console) / Google Search verification (Search Console)» | Google Search Console → Add property (URL prefix) → Other verification methods → HTML tag | `google-site-verification` |
+
+- **Save (M).** The merchant gives the code, or the whole tag he copied; the panel keeps only the code (English letters, digits, `-`, `_`; 10 to 100 characters). Paste only what the merchant gave, word for word; never invent, guess or "fix" a code, and never take one from another store or page. A verification code here is public (it is printed in every page), not an authentication secret.
+- After a save the card says «تم الحفظ. ارجع الآن إلى Meta Business واضغط «تحقق».» (or Google Search Console): tell the merchant to press Verify there; the agent does not sign in to Meta or Google.
+- Refusals (nothing is saved): «هذا وسم تحقق لمزوّد آخر…» (a Google tag in the Meta box or the opposite: paste it in the other card) and «هذا ليس رمز تحقق صالحًا…» (anything else: ask the merchant for the code again). «هذه الصفحة تحتاج تحديث قاعدة البيانات أولًا» means the store needs an update; stop and tell the merchant.
+- **Remove (R).** «إزالة الرمز» takes the tag off the storefront at once, with no confirmation; Meta or Google may then mark the site unverified. Only on the merchant's explicit order (§19).
+- Check: open the storefront home page source and find the tag (§20 rule 5).
 
 ## 6. Allowed countries — `/{locale}/admin/settings/countries`
 
@@ -230,12 +248,13 @@ Forbidden unless the merchant gives an explicit order in the same message, namin
 7. Removing a store country with its «×» chip. It changes only the list, but the merchant should still decide it.
 8. [since 3.2.0] Switching a country's own contacts on or off (`pages-and-contacts.md` §3).
 9. [since 3.3.0] Switching a country's own texts (§2b), home page or slider (`sliders-banners.md` §3e) or assistant's store information (`ai-and-reports.md` §2b) on or off, or starting it.
-10. Any action listed as DANGER or outward-facing in another reference (orders, offers, delivery, digital codes, messaging, payments).
+10. [since NEXT-RELEASE] Removing a Meta or Google verification code («إزالة الرمز», §5b): no confirmation, and the site may become unverified there.
+11. Any action listed as DANGER or outward-facing in another reference (orders, offers, delivery, digital codes, messaging, payments).
 
 ## 20. Rules for settings changes
 
 1. Change only the M fields the merchant names, to the values they give. If the request is vague, ask.
-2. Change an R item only on the merchant's explicit order, and never an O item. Never type an authentication secret (password, verification code, key, token) or a digital inventory code: ask the merchant to type it in the panel. A coupon code is a public identifier, not a secret.
+2. Change an R item only on the merchant's explicit order, and never an O item. Never type an authentication secret (password, verification code, key, token) or a digital inventory code: ask the merchant to type it in the panel. A coupon code is a public identifier, not a secret; so is a Meta / Google site-verification code (§5b), which the agent pastes only as the merchant gave it.
 3. Never do an action from §19 unless the merchant gives an explicit order in that message. Silence, a general request to finish the job, or a similar action on another item is not an order.
 4. Confirm the exact value back to the merchant before saving, unless they gave it word for word.
 5. After saving, reload the screen and check the value, then check the storefront if the setting shows there.
