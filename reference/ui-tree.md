@@ -52,7 +52,7 @@ Same form as the new screen, plus blocks the new screen does not show:
 - **Prices and quantities by country** (own form, own Save «حفظ الأسعار والكميات حسب الدولة»): see `fields.md` §5.
 - **Options & add-ons for this product** (own Save «حفظ»): see §6 below.
 - The gaps notice above the form («غير معروض في كل الدول») when a market has no price. The new screen shows the same notice after a save, led by «تم الحفظ، لكن بعض الأسعار ناقصة في دول أخرى:».
-- `super` design only: «الوصف المفصّل» (the long product-page description) and «وسم ترويجي على بطاقة المنتج» (a promo tag on the product card, text up to 24 characters). Fill them only when the merchant gives the text; see `design.md` §5.
+- Paid Pro designs [since 3.7.1] (Signature only on earlier releases): «الوصف المفصّل» (the long product-page description) and «وسم ترويجي على بطاقة المنتج» (a promo tag on the product card, text up to 24 characters). Fill them only when the merchant gives the text; see `design.md` §5.
 
 After saving the main form the notice is «تم الحفظ.».
 

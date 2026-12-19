@@ -18,7 +18,7 @@ These screens hold people's access and the store's money and code. An agent read
 - «التحقق من التحديثات / Check for updates»: only reads («تم فحص حالة التحديث.»). R, harmless.
 - **«تحديث الآن / Update now» is O**: it installs a new platform version on the merchant's store («تأكيد تطبيق التحديث الموقّع على هذا التثبيت؟»). Never press it, even when asked in passing; the merchant presses it.
 - [since 3.3.0] **Release notes** (read only). With an update available, the box «ملاحظات الإصدار» / "Release notes" above «تحديث الآن» shows the notes of the offered release in the page language, else in the other language with «لم تُكتب ملاحظات هذا الإصدار بالعربية؛ تظهر بالإنجليزية.»; without notes: «لا تتوفر ملاحظات إصدار لهذا التحديث.». After an update, «ما الجديد في الإصدار X» / "What is new in version X" shows the notes of the installed version (nothing when they are not known). An agent may read them to the merchant; it never presses «تحديث الآن» (O).
-- Release control panels («Prepare», «Publish», «Promote») appear only on the platform's own development install and are O.
+- Release control panels («Prepare», «Publish») appear only on the platform's own development install and are O.
 
 ## 2b. [since 3.3.0] Store management skill card (on the About page)
 
@@ -33,7 +33,7 @@ The card «مهارة إدارة المتجر» / "Store management skill" shows
 ## 3. Licence (on the About page; `/{locale}/admin/licence` redirects there)
 
 - The card shows the plan (ستاندرد / Standard, برو / Pro), its state («مجاني», «فعّال», «فترة تجريبية», «منتهي», «موقوف», «تعذّر التحقق», «غير مُدار»), the end date, the Pro features (live chat, AI, staff) and «معرّف النسخة».
-- What Pro adds: several countries and markets, the design library (trial included) and the `super` design (paid Pro only, not the trial), live chat, the AI assistant and tools, employees. Product options are on every open plan.
+- Pro adds several markets, advanced designs, live chat, AI tools and employees. [since 3.7.1] All five advanced designs require paid Pro. On earlier releases only Signature requires paid Pro, while the other presets are available in the trial. Product options are on every open plan.
 - «تحديث الحالة / Refresh status»: R, harmless.
 - **O (the merchant's own money steps):** «اختر خطة متجرك» (`/admin/licence/plans`), «متابعة الدفع» on the checkout page (creates a real paid order and may open the payment page), «أرسل إثبات التحويل» / «إرسال للمراجعة», «إعادة محاولة الدفع», «إلغاء الطلب». An agent may explain the plans and prices shown; the merchant chooses and pays.
 - A closed licence closes the store to visitors («انتهى ترخيص المتجر») and leaves only About in the panel: report it, do nothing else.
@@ -42,7 +42,11 @@ The card «مهارة إدارة المتجر» / "Store management skill" shows
 
 All **O**. Profile «بيانات المدير» (e-mail, «اسم العرض للدردشة» 120, current password, authenticator code, «حفظ البيانات»); «تغيير كلمة المرور» (new password at least 8; signs out); «المصادقة الثنائية» (set up with «بدء إعداد التطبيق» and «تأكيد التفعيل», or **«تعطيل المصادقة الثنائية»: no confirmation dialog, needs password and code, signs out**); passkeys «الدخول السريع عبر Passkey» (add, list, «إلغاء» with a browser dialog).
 
-[since NEXT-RELEASE] When available, «حساب تطبيق الإدارة» shows the account email or «إنشاء حساب التطبيق». The merchant enters an address belonging to the store, a separate app password, and confirms the current dashboard identity. The manager's dashboard account and the app account have separate lifecycles. The merchant handles passwords and deletes their app account from its settings.
+[since 3.6.0] «حساب تطبيق الإدارة» in Account security shows the app email, creation, password change, and deletion controls. It needs no setup on the store, but the app signs in only to stores registered with Groupkom (the store directory); a store missing there cannot be used from the app until the owner of the platform registers it. Live chat in the app follows the store's live chat licence like the web inbox. The section is missing only if the store's operator switched the app off or the update is not finished (an agent cannot switch it on; tell the merchant to contact the operator). The app keeps working while the store is closed for maintenance. Wrong app passwords are slowed down after five failures for ten minutes, but the correct password still signs in. After the owner recovers the dashboard password, the app account is disabled and its sessions end: set a new app password in this section. The merchant confirms the dashboard password and configured second factor. A password change or deletion revokes all app sessions. The email address identifies the app account and its store. The app account is independent of store mailboxes and the dashboard account.
+
+[since 3.8.1] «إشعارات تسجيل الدخول / Login notifications» (O) lets the administrator choose «إشعارات واتساب / WhatsApp notifications» and save with their current password and, if enabled, authenticator code. When WhatsApp is off the registered owner's email still receives sign-in alerts. Turning WhatsApp off requires connected owner email. The merchant changes this preference themselves.
+
+[since 3.8.1] «بيانات الحساب وطرق الدخول / Account details and sign-in methods» groups the remaining account settings into sections that expand when selected.
 
 The agent never opens these forms to act, never reads out a setup key or link, and never suggests turning two-factor off. If the merchant wants a change here, they do it themselves.
 

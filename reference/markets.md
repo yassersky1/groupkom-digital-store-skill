@@ -31,17 +31,17 @@ Checked for skill 2.1.0 against the platform source of release 3.3.0, in code, n
 | version price per market | product form, version rows (`fields.md` §6) | M |
 | delivery cities, areas and fees per country | `/admin/delivery`, «دولة التوصيل» tabs (`delivery.md`) | M |
 | payment gateway per country | `/admin/payments`, «بوابات الدفع حسب الدولة» (`payments.md`) | R |
-| [since NEXT-RELEASE] bank transfer, cash on delivery and the bank account of a non-main market | `/admin/payments`, «طرق الدفع الأخرى حسب الدولة» (`payments.md` §3b) | R |
-| [since NEXT-RELEASE] wallet transfer of a non-main market | same box, «محفظة هذه الدولة» (`payments.md` §3c) | R |
+| [since 3.5.0] bank transfer, cash on delivery and the bank account of a non-main market | `/admin/payments`, «طرق الدفع الأخرى حسب الدولة» (`payments.md` §3b) | R |
+| [since 3.5.0] wallet transfer of a non-main market | same box, «محفظة هذه الدولة» (`payments.md` §3c) | R |
 | [since 3.2.0] contacts per country | social page and contact-us editor, «وسائل خاصة بهذه الدولة» (`pages-and-contacts.md` §3) | values M; switch R |
 | [since 3.3.0] texts per country: announcement bar, `super` offers strip and footer, contact-us title and text | «نص خاص بهذه الدولة» (`settings-tree.md` §2b) | values M; switch R |
 | [since 3.3.0] home page and slider per country | builder and slider screens, «خاصة بهذه الدولة» (`sliders-banners.md` §3e) | start and switch R; edits as the general screen |
 | [since 3.3.0] offers per country | offer form, «الدول التي يعمل فيها العرض» (`offers-and-coupons.md` §2b) | M |
 | [since 3.3.0] assistant's store information per country | AI settings, «معلومات خاصة بهذه الدولة» (`ai-and-reports.md` §2b) | R |
-| [since NEXT-RELEASE] order-alert numbers per country | `/admin/broadcasts?section=whatsapp`, «إشعارات <الدولة>» card (`messaging-and-mail.md` §1b) | M on order |
+| [since 3.5.0] order-alert numbers per country | `/admin/broadcasts?section=whatsapp`, «إشعارات <الدولة>» card (`messaging-and-mail.md` §1b) | M on order |
 | stock view per country | `/admin/inventory`, «المخزون في دولة» (read only) | — |
 
-Main-country payment methods are the store's own switches on the payments page («الدولة الرئيسية تستخدم إعدادات الدفع الحالية للمتجر.»). A market's «بوابة الدفع» works only if the store-wide online payment switch is on, the market flag is on, and an active gateway in that country supports its currency («تُعرض بوابة الدفع فقط إذا كانت تدعم عملة هذه الدولة.»). Bank details are the store's for every country; [since NEXT-RELEASE] a non-main market can have its own bank account (`payments.md` §3b), and one without it still shows the store's account. The market's «تحويل بنكي» and «الدفع عند الاستلام» boxes here and on the payments page are the same switches.
+Main-country payment methods are the store's own switches on the payments page («الدولة الرئيسية تستخدم إعدادات الدفع الحالية للمتجر.»). A market's «بوابة الدفع» works only if the store-wide online payment switch is on, the market flag is on, and an active gateway in that country supports its currency («تُعرض بوابة الدفع فقط إذا كانت تدعم عملة هذه الدولة.»). Bank details are the store's for every country; [since 3.5.0] a non-main market can have its own bank account (`payments.md` §3b), and one without it still shows the store's account. The market's «تحويل بنكي» and «الدفع عند الاستلام» boxes here and on the payments page are the same switches.
 
 ## 4. Missing prices
 

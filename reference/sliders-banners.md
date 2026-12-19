@@ -76,13 +76,15 @@ Buttons: حفظ / Save, رجوع / Back, حذف / Delete (asks «تأكيد ال
 On the list: «تعديل السلايد / Edit slider», «إخفاء / Hide» or «نشر / Publish», «حذف».
 The «خلفية النص» and «لون النص» fields need a database update; without it they are not shown.
 
-## 3. Banners of the super design
+## 3. Banners in the advanced home builder
 
-Open `/{locale}/admin/settings/design/home` (titled «الصفحة الرئيسية / Home page»). It is shown only while the super design is the active design. **Writing needs the paid Pro plan**; on other plans the page explains that this design requires Pro.
+Open `/{locale}/admin/settings/design/home` (titled «الصفحة الرئيسية / Home page»). **Writing needs the paid Pro plan**. See the builder’s design availability below.
 
 ### 3a. The builder
 
-Title «أقسام الصفحة الرئيسية / Home page blocks». Once the builder has been saved, the General settings section order («واجهة المتجر») no longer changes the `super` home page. A digital block shows «لا يظهر: المنتجات الرقمية متوقفة» while digital products are off. Below the builder, two page options: «المسافة بين الأقسام / Space between blocks» (متقاربة, عادية (default), واسعة) and «محاذاة العناوين / Title alignment» (في الوسط (default), في بداية السطر).
+[since 3.7.1] The builder and its country tabs work in all five paid Pro designs. Earlier releases require Signature.
+
+Title «أقسام الصفحة الرئيسية / Home page blocks». Once the builder has been saved, the General settings section order («واجهة المتجر») no longer changes the advanced home page. A digital block shows «لا يظهر: المنتجات الرقمية متوقفة» while digital products are off. In the shared editor, below the builder, two page options: «المسافة بين الأقسام / Space between blocks» (متقاربة, عادية (default), واسعة) and «محاذاة العناوين / Title alignment» (في الوسط (default), في بداية السطر).
 
 - «إضافة قسم / Add a block»: choose a type in the list, then «إضافة / Add». The page holds up to 40 blocks, and each type has its own maximum (below).
 - Per block: «نقل لأعلى / Move up», «نقل لأسفل / Move down», «إخفاء / Hide» or «إظهار / Show», «تعديل / Edit» or «تم / Done», «نسخ / Duplicate», «حذف / Delete» (**DANGER**: asks first).
@@ -102,7 +104,7 @@ Title «أقسام الصفحة الرئيسية / Home page blocks». Once the 
 | تسوق حسب التصنيف / Shop by category | 3 | up to 8 category tiles |
 | دوائر الصور / Image circles | 4 | up to 16 pictures with a name and link |
 | القصص / Stories | 2 | up to 20 stories, each a cover with an optional video («الغلاف والفيديو»), a story title (60) and an optional linked product; a picture story shows 3 to 15 seconds |
-| شرائح العرض / Slideshow | 1 | shows the slides of the Sliders screen (§2); `[since NEXT-RELEASE]` it spans the whole screen width: side margin 0 = touching the screen edges, «page» width = the width of the other blocks |
+| شرائح العرض / Slideshow | 1 | shows the slides of the Sliders screen (§2); `[since 3.5.0]` it spans the whole screen width: side margin 0 = touching the screen edges, «page» width = the width of the other blocks |
 | brands, digital products, featured products, latest products, offers, store sections | 1 each | lists; no pictures to enter |
 | product carousel 12, testimonials 3, FAQ 3, features 4 | as shown | text and lists |
 
@@ -114,7 +116,7 @@ Title «أقسام الصفحة الرئيسية / Home page blocks». Once the 
 | صورة الجوال (اختيارية) / Mobile image (optional) | no | locked until a desktop picture or video exists; removing the desktop picture removes the phone one too |
 | فيديو (اختياري) / Video (optional) | no | MP4 |
 | وصف الصورة بالعربية / English description | no | 160 characters |
-| الرابط (اختياري) / Link (optional) | no | where the banner leads |
+| الرابط (اختياري) / Link (optional) | no | where the banner leads; see the `[since 3.6.0]` catalogue-link rule below |
 | عرض البانر في الصفحة / Width on the page | default «بعرض الشاشة / Full width» | or «بعرض المحتوى / Content width» |
 | مقاس الكمبيوتر / Computer size | default 1440 × 371 | each number 100 to 4000 px; ratio between 1:1 and 10:1 |
 | مقاس الجوال / Phone size | default 750 × 563 | each number 100 to 4000 px; ratio between 1:2 and 6:1 |
@@ -124,18 +126,20 @@ Title «أقسام الصفحة الرئيسية / Home page blocks». Once the 
 | مكان النص بالارتفاع / Text position up and down | top, middle (default), bottom | |
 | حجم العنوان / Title size, حجم السطر الثاني / Second-line size | small, medium (default), large, xlarge | |
 | لون النص / Text colour | empty = theme colour | |
-| [since NEXT-RELEASE] لا يتوقف الفيديو عند لمس الشاشة / Do not pause the video when the screen is touched | off (default) | only for a video banner. No play or pause button is ever shown on the video. With a link, a touch opens the link. Without a link: off = a touch pauses and plays again; on = a touch changes nothing |
+| [since 3.5.0] لا يتوقف الفيديو عند لمس الشاشة / Do not pause the video when the screen is touched | off (default) | only for a video banner. No play or pause button is ever shown on the video. With a link, a touch opens the link. Without a link: off = a touch pauses and plays again; on = a touch changes nothing |
 
 Input over a length or count limit is refused with the field named; nothing is cut.
 
-[since NEXT-RELEASE] A banner with a link opens it when tapped even without a description; before NEXT-RELEASE a wide banner or a two-banner tile with a link but no «وصف الصورة» (and, for the wide banner, no title or second line) did not open its link, so on an older store fill the description. The link is a store path starting with `/` (e.g. `/ar/offers`) or an `https://` address; anything else is refused. [since NEXT-RELEASE] A link to the store's own address (its full `https://` address, or a path) opens in the same tab; a link to another site opens in a new tab. A store path is still the simplest choice.
+[since 3.5.0] A banner with a link opens it when tapped even without a description; before 3.5.0 a wide banner or a two-banner tile with a link but no «وصف الصورة» (and, for the wide banner, no title or second line) did not open its link, so on an older store fill the description. The link is a store path starting with `/` (e.g. `/ar/offers`) or an `https://` address; anything else is refused. [since 3.5.0] A link to the store's own address (its full `https://` address, or a path) opens in the same tab; a link to another site opens in a new tab. A store path is still the simplest choice.
+
+[since 3.6.0] **Catalogue links follow the visitor's language.** On the home page's blocks that carry a link (wide banner, two banners, image circles, product with banner, offer slider, countdown, stories, and the product carousel's own «عرض المزيد» link; only where the block actually renders a link: a picture banner in «منتج مع بانر / Product with banner» needs button text or an image description, a countdown needs button text, a wide banner or two-banner tile needs the link itself), a link to the store's catalogue (`/ar/catalog…`, `/en/catalog…`, a bare `/catalog…`, or the store's own full `https://` address ending in `/catalog…`) opens the catalogue in the language the visitor is browsing, keeping the section or filter (`?section_id=13`) and the `#` part exactly as saved. So save ONE link, e.g. `/ar/catalog?section_id=13`; never add a second link per language. A trailing slash (`/ar/catalog/`) is the same catalogue; a deeper path (`/ar/catalog/x`), a look-alike (`/ar/catalogue`) and a language the store does not have (`/fr/catalog`) are left as saved. Links to any other page (e.g. `/ar/offers`, `/en/brands`) and links to other sites open exactly as saved, so for those choose the path of the page deliberately. Before 3.6.0 the saved language prefix is opened as it is: the English page then opens the Arabic catalogue, so on an older store save the link in the language of the page, or ask the merchant to update. This does not apply to the Sliders screen's «رابط الشريحة كاملة / Whole-slide link» (§2): it opens exactly as saved.
 
 ### 3d. Other block fields worth knowing
 
 - **Product with banner**: product (needed), picture or video (needed), format large (default) or small, side start or end, title (80), button text (30), a panel or no panel behind the title, text colour.
 - **Offer slider**: per slide: picture (a slide with neither picture nor video is skipped), phone video (optional), title (80), subtitle (160), button (30), «تظهر من / Shows from» and «تظهر حتى / Shows until». Block: autoplay 0 to 20 seconds (default 6), standard or tall height, text position, panel, veil or none behind the text, text colour.
 - **Countdown**: title (80), text (240), button (30), link, background picture and phone background picture (optional), «ينتهي في / Ends at», after the end: hide (default) or show a message (160).
-- **Two banners**: first picture (needed), its caption (60), second picture, its caption (60). [since NEXT-RELEASE] «مقاس كل بانر على الكمبيوتر / Size of each banner on a computer» and «مقاس كل بانر على الجوال / Size of each banner on a phone» (default 653 × 494; each number 100 to 4000 px; computer ratio 1:2 to 4:1, phone ratio 1:2 to 2.5:1): the picture's width and height; each banner always takes half the row and this shape, so the two stay side by side on phones too and never run off the screen. Before NEXT-RELEASE the two banners stack on phones and have no size fields.
+- **Two banners**: first picture (needed), its caption (60), second picture, its caption (60). [since 3.5.0] «مقاس كل بانر على الكمبيوتر / Size of each banner on a computer» and «مقاس كل بانر على الجوال / Size of each banner on a phone» (default 653 × 494; each number 100 to 4000 px; computer ratio 1:2 to 4:1, phone ratio 1:2 to 2.5:1): the picture's width and height; each banner always takes half the row and this shape, so the two stay side by side on phones too and never run off the screen. Before 3.5.0 the two banners stack on phones and have no size fields.
 - **Category tiles**: title (80); up to 8 tiles, each a category, an optional picture and an optional other name (40).
 - **Image circles**: title (80); size large or small; up to 16 items with a picture, a name (40) and a link.
 - **Stories**: title (80); «مدة القصة المصوّرة» 3 to 15 seconds (default 6) for picture stories; up to 20 items, each a cover and video, a title (60) and a linked product.
@@ -144,7 +148,9 @@ Input over a length or count limit is refused with the field named; nothing is c
 
 Before 3.3.0 the home page and the slider are general only: the same in every country, with no picker.
 
-The home builder (`/{locale}/admin/settings/design/home`, only under `super`) and the slider (`/{locale}/admin/sliders`) each have a country picker «الدولة / Country»: «عام / General» plus each served country (main marked «الرئيسية»). Shown only while two or more countries are served and the database has the update (otherwise «الصفحة الرئيسية الخاصة بكل دولة تحتاج تحديث قاعدة البيانات. تعمل الصفحة العامة كالمعتاد.»). «عام» is today's page with the line ««عام»: الصفحة الرئيسية التي تظهر في كل دولة لم تُفعَّل لها صفحة خاصة.» (builder) or ««عام»: الشرائح التي تظهر في كل دولة لم تُفعَّل لها شرائح خاصة.» (slider).
+The Pro home builder (`/{locale}/admin/settings/design/home`) and the slider (`/{locale}/admin/sliders`) each have a country picker «الدولة / Country»: «عام / General» plus each served country (main marked «الرئيسية»). Shown only while two or more countries are served and the database has the update (otherwise «الصفحة الرئيسية الخاصة بكل دولة تحتاج تحديث قاعدة البيانات. تعمل الصفحة العامة كالمعتاد.»). «عام» is today's page with the line ««عام»: الصفحة الرئيسية التي تظهر في كل دولة لم تُفعَّل لها صفحة خاصة.» (builder) or ««عام»: الشرائح التي تظهر في كل دولة لم تُفعَّل لها شرائح خاصة.» (slider).
+
+[since 3.7.1] In all five paid Pro designs, a multi-country store shows only the served-country tabs and opens the main country by default. Select a country to edit its page. To edit the shared home, open «تعديل الصفحة المشتركة / Edit the shared home page». Its blocks are inherited only by countries without an active own page. Its spacing and title alignment apply across markets. A single-country store opens its usual home builder. The Slider page keeps its own picker, including «عام». If the home editor cannot load the served countries, retry after the notice.
 
 Two parts, two switches: the builder's blocks and the slider's slides. A country may have its own slides and the general blocks, or the reverse. The builder's «شرائح العرض» block shows the slider, so a country's builder card says «قسم «شرائح العرض» في هذه الصفحة يعرض شرائح صفحة «السلايدر». لتكون شرائح {c} خاصة بها فعّل ذلك من صفحة «السلايدر».» with the link «شرائح السلايدر لهذه الدولة».
 
@@ -198,7 +204,7 @@ These are settings screens. Change them only when the merchant asks for that exa
 
 - Designer: on by default. If the server disables it, or its storage is missing, the panel shows the older form (§2b).
 - Caption fields (background and colour, legacy form): only after a database update.
-- Super blocks, the offers strip and category banners: only when the super design is the active design. Writing needs Pro.
+- [since 3.7.1] Home blocks, the offers strip and category banners work in the active paid Pro design. Earlier releases require Signature.
 - If the store's super-design storage is missing, the page answers that the home page cannot be saved yet. Report it; do not work around it.
 - Digital products block: shown only while digital products are on.
 - [since 3.3.0] Country picker on the builder and slider screens: only while two or more countries are served and the database has the update (§3e).

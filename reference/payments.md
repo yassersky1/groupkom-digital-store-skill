@@ -19,13 +19,13 @@ Note on the page: «تفعيل إتمام الطلب في Next يبقى عبر �
 | الاستلام من المتجر / Store pickup | `enable_store_pickup` | main country |
 | الدفع الإلكتروني (مفتاح عام لكل المتجر) / Online payment (store-wide switch) | `enable_payment_gateways` | master switch for every country's gateway |
 | كوبونات الخصم / Discount coupons | `enable_discount_coupons` | coupons at checkout; by release below |
-| المحافظ / Wallets | `enable_wallets` | a stored switch only: no checkout method, balance or customer screen uses it (checked in code); it does not add a way to pay. [since NEXT-RELEASE] hidden from this list (its stored value is kept); the way to pay by wallet is «التحويل إلى محفظة» (§3c) |
+| المحافظ / Wallets | `enable_wallets` | a stored switch only: no checkout method, balance or customer screen uses it (checked in code); it does not add a way to pay. [since 3.5.0] hidden from this list (its stored value is kept); the way to pay by wallet is «التحويل إلى محفظة» (§3c) |
 | PayPal | `enable_paypal` | legacy switch |
 
 - [since 3.3.0] «كوبونات الخصم» lets signed-in customers apply a coupon in the cart and at checkout (`offers-and-coupons.md` §1). Off by default, also on existing stores after the update. R like every switch here. Every payment method then charges the discounted total.
 - Before 3.3.0: «كوبونات الخصم» has **no effect** (coupons are not redeemed).
 
-Other markets have their own payment flags on the countries page (`markets.md` §3) and, [since NEXT-RELEASE], in §3b below.
+Other markets have their own payment flags on the countries page (`markets.md` §3) and, [since 3.5.0], in §3b below.
 
 Notice: «تم حفظ خيارات الدفع.»
 
@@ -49,7 +49,7 @@ Providers in the code (all four are wired in this source): سداد قطر / Sad
 
 Gateway errors worth knowing: «أكمل كل البيانات المطلوبة قبل التشغيل.» (`gateway_incomplete`), «لا يمكن تشغيل هذه البوابة بعد لأن ربطها بالمتجر غير متاح.» (`gateway_runtime_unavailable`), «توجد طلبات بانتظار الدفع عبر هذه البوابة. أوقفها بدلاً من حذفها، أو ألغِ تلك الطلبات أولاً.» (`gateway_has_pending_payments`), «يلزم تحديث قاعدة البيانات قبل استخدام البوابات حسب الدولة.».
 
-## 3b. [since NEXT-RELEASE] Other payment methods by country («طرق الدفع الأخرى حسب الدولة / Other payment methods by country»)
+## 3b. [since 3.5.0] Other payment methods by country («طرق الدفع الأخرى حسب الدولة / Other payment methods by country»)
 
 Shown when the store has at least one market besides the main country, under the gateways. One box per non-main market (country name, currency code, «غير معروضة للعملاء الآن» when the market is not offered). The main country is not listed: it uses §1 and §2.
 
@@ -65,9 +65,9 @@ Shown when the store has at least one market besides the main country, under the
 - Notice «التحويل البنكي يعمل في هذه الدولة ويعرض حساب المتجر الرئيسي…»: bank transfer was turned on earlier without an account of the country; customers there see the main store account. Tell the merchant and ask for the country's account.
 - Before the database update the account fields are hidden («حساب بنكي خاص بكل دولة يحتاج تحديث قاعدة البيانات…») and only the two switches save.
 - Changing another country needs the Pro plan («تعديل دول البيع الأخرى يحتاج الباقة الاحترافية.»).
-- [since NEXT-RELEASE] Each market's box also has its own «محفظة هذه الدولة / Wallet for this country» (§3c), saved with the same button. Before 3c's release there is no wallet method: «المحافظ» in §1 is not a way to pay.
+- [since 3.5.0] Each market's box also has its own «محفظة هذه الدولة / Wallet for this country» (§3c), saved with the same button. Before 3c's release there is no wallet method: «المحافظ» in §1 is not a way to pay.
 
-## 3c. [since NEXT-RELEASE] Wallet transfer («التحويل إلى محفظة / Wallet transfer»)
+## 3c. [since 3.5.0] Wallet transfer («التحويل إلى محفظة / Wallet transfer»)
 
 A manual way to pay, like bank transfer: the customer sends the amount to the store's wallet outside the store (a phone wallet or any other kind), uploads the transfer receipt, and the order waits as «قيد المراجعة» (`pending_approval`) until staff approve it (same receipt review as bank transfer, `orders-and-customers.md`). Customers see the wallet name, number and holder only on the checkout page.
 

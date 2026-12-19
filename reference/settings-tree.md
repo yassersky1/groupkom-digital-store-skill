@@ -21,7 +21,7 @@ Sidebar: «الإعدادات / Settings» → `/{locale}/admin/settings`. The h
 - one entry per design section, only for sections the active design uses (§4)
 - فاتورة المتجر / Invoice branding → `/admin/settings/invoice`
 - التواصل / Social → `/admin/settings/social`
-- [since NEXT-RELEASE] التسويق والتحقق / Marketing & verification → `/admin/settings/marketing` (§5b)
+- [since 3.5.0] التسويق والتحقق / Marketing & verification → `/admin/settings/marketing` (§5b)
 - الدول / Countries → `/admin/settings/countries`
 - تسجيل العملاء / Customer sign-up → `/admin/settings/customer-sign-in`
 - البريد الإلكتروني / Email → `/admin/email` (R; `messaging-and-mail.md` §3)
@@ -51,9 +51,9 @@ Title: إعدادات المتجر / Store settings.
 | المنطقة الزمنية للمتجر / Store time zone | `store_timezone` | M | yes (default Asia/Riyadh; needs a database update) |
 
 - [since 3.2.0] «أيقونة المتجر» is also the browser-tab icon.
-- [since NEXT-RELEASE] «أيقونة المتجر» is also the logo on every invoice (HTML, PDF, e-mail). Changing it changes the header, the tab icon and newly issued invoices together: say so to the merchant.
+- [since 3.5.0] «أيقونة المتجر» is also the logo on every invoice (HTML, PDF, e-mail). Changing it changes the header, the tab icon and newly issued invoices together: say so to the merchant.
 
-**Home sections order** — heading «واجهة المتجر / Storefront sections» (M): drag, or «تحريك لأعلى / Move up» and «تحريك لأسفل / Move down». Each row has a «ظاهر / Published» switch: العلامات / Brands, العروض / Offers, المميزة / Featured, الأحدث / Latest, أقسام المتجر / Store sections. The digital row is fixed and links to the digital card. **Under the `super` design, once its home builder has been saved, this order no longer changes the home page**: use the builder (`sliders-banners.md` §3).
+**Home sections order** — heading «واجهة المتجر / Storefront sections» (M): drag, or «تحريك لأعلى / Move up» and «تحريك لأسفل / Move down». Each row has a «ظاهر / Published» switch: العلامات / Brands, العروض / Offers, المميزة / Featured, الأحدث / Latest, أقسام المتجر / Store sections. The digital row is fixed and links to the digital card. **Once the advanced home builder has been saved, this order no longer changes the home page**: use the builder (`sliders-banners.md` §3). The builder is available on Signature and [since 3.7.1] on the other four paid Pro designs.
 
 **Announcement bar** — «شريط الأخبار / Announcement bar» (M)
 - إظهار شريط الأخبار / Show the announcement bar (switch). Turning it on needs text.
@@ -89,13 +89,13 @@ The text the merchant types can differ per country on four screens: the announce
 
 Page title «ألوان الواجهة / Storefront colors». Save: «حفظ التغييرات / Save Changes».
 
-- **Design library** (radio `storefront_design`, M): the designs. Plans lock some choices; the strict-Pro design needs an active Pro licence (a trial does not count). A locked choice links to the plans page (O: buying a plan is the merchant's step). Full detail: `design.md`.
+- **Design library** (radio `storefront_design`, M): the designs. [since 3.7.1] The five advanced designs require paid Pro. Earlier releases applied this rule to Signature only. A locked choice links to the plans page (O: buying a plan is the merchant's step). Full detail: `design.md`.
 - **Dark mode for visitors** «النمط الليلي للزوار» (switch «السماح للزوار بالنمط الليلي», M, default on).
 - **Colours** (M), each as #RRGGBB, grouped by role (page and sections, text, buttons, links and prices, cards, fields, header, announcement bar, footer, dark backgrounds, badges, status colours, images). Most roles have «تلقائي من ألوانك الرئيسية». The full list is in `design.md` §2. The invoice colours are on the invoice page (§4), not here.
 - **Contrast check**: only the button pairs (`contrast_button_primary`, `contrast_button_secondary`) and the announcement pair (`contrast_announcement`) are refused below 4.5:1; `invalid_color` means a value is not #RRGGBB. Text and link pairs below 4.5:1 only raise warnings («ألوان تحتاج مراجعة»).
 - «تطبيق اللون المقترح / Apply suggested color» (M): fills the field in the screen only; Save applies it.
 - «استعادة الألوان الافتراضية / Restore default colors» (M): asks «استعادة ألوان الهوية البصرية الافتراضية؟ احفظ التغييرات بعدها لتطبيقها.» and changes the screen only; nothing is applied until Save.
-- Super design only: group «شكل «تصميم فائق» / Signature look» (M, Pro).
+- [since 3.7.1] Each paid Pro design has «مظهر التصميم / Design appearance» (M). Earlier releases show «شكل «تصميم فائق» / Signature look» only on Signature.
 - The theme colour roles and the announcement bar colours are in the same screen. They are set as a pair, or left automatic.
 
 ## 4. Invoice — `/{locale}/admin/settings/invoice`
@@ -103,8 +103,8 @@ Page title «ألوان الواجهة / Storefront colors». Save: «حفظ ا�
 Title «علامة الفاتورة / Invoice branding». Save: «حفظ التغييرات / Save Changes».
 - لون الفاتورة الأساسي / Invoice primary colour (#RRGGBB, M)
 - لون الفاتورة الثانوي / Invoice secondary colour (#RRGGBB, M)
-- [since NEXT-RELEASE] No logo field. The screen says «شعار الفاتورة هو شعار المتجر نفسه («أيقونة المتجر» في الإعدادات العامة). إن لم يوجد شعار يظهر اسم المتجر.» / "The invoice logo is the store logo itself (the “Store icon” in General settings). Without a logo the store name is shown." To change the invoice logo, change «أيقونة المتجر» (§1). A logo uploaded here on an older release is no longer used.
-- Releases before NEXT-RELEASE only: شعار الفاتورة / Invoice logo (PNG, JPEG or WebP, M); حذف شعار الفاتورة / Remove invoice logo (tick box, R): applied at Save, no confirmation.
+- [since 3.5.0] No logo field. The screen says «شعار الفاتورة هو شعار المتجر نفسه («أيقونة المتجر» في الإعدادات العامة). إن لم يوجد شعار يظهر اسم المتجر.» / "The invoice logo is the store logo itself (the “Store icon” in General settings). Without a logo the store name is shown." To change the invoice logo, change «أيقونة المتجر» (§1). A logo uploaded here on an older release is no longer used.
+- Releases before 3.5.0 only: شعار الفاتورة / Invoice logo (PNG, JPEG or WebP, M); حذف شعار الفاتورة / Remove invoice logo (tick box, R): applied at Save, no confirmation.
 
 ## 5. Social links — `/{locale}/admin/settings/social`
 
@@ -123,7 +123,7 @@ Title «التواصل / Social links». [since 3.2.0] Shown with a country pick
 
 [since 3.2.0] **Per-country form** — when a country is picked: the same fields for that country, with «حفظ / Save». An empty field is hidden in that country. Its own switch makes the country use its own contacts instead of the general ones.
 
-## 5b. [since NEXT-RELEASE] Marketing & verification — `/{locale}/admin/settings/marketing`
+## 5b. [since 3.5.0] Marketing & verification — `/{locale}/admin/settings/marketing`
 
 Title «التسويق والتحقق / Marketing & verification». It proves to Meta and Google that the store's site belongs to the merchant: the store prints the code as a `<meta>` tag in the head of every storefront page (all designs, Arabic and English, also while closed for maintenance; never in the panel). The page says: «هذه الصفحة تضيف وسم التحقق فقط، ولا تثبّت أي تتبّع أو بكسل أو سكربت.» / "This page only adds the verification tag. It does not install any tracking, pixel or script." No pixel, events or analytics exist in the panel: never tell the merchant this page tracks visits or ads.
 
@@ -182,7 +182,7 @@ Every group and field is listed in `design.md` §3–§6.
 ## 9. Payments — `/{locale}/admin/payments` (mixed; full detail in `payments.md`)
 
 - **Options** (save «حفظ الخيارات / Save options»):
-  - R (they change checkout for customers; SKILL.md rule 3, `payments.md`): تحويل بنكي / Bank transfer, الدفع عند الاستلام / Cash on delivery, الاستلام من المتجر / Store pickup, الدفع الإلكتروني (مفتاح عام لكل المتجر) / Online payment (store-wide switch), كوبونات الخصم / Discount coupons, المحافظ / Wallets ([since NEXT-RELEASE] hidden; the wallet way to pay is «التحويل إلى محفظة», `payments.md` §3c), PayPal.
+  - R (they change checkout for customers; SKILL.md rule 3, `payments.md`): تحويل بنكي / Bank transfer, الدفع عند الاستلام / Cash on delivery, الاستلام من المتجر / Store pickup, الدفع الإلكتروني (مفتاح عام لكل المتجر) / Online payment (store-wide switch), كوبونات الخصم / Discount coupons, المحافظ / Wallets ([since 3.5.0] hidden; the wallet way to pay is «التحويل إلى محفظة», `payments.md` §3c), PayPal.
   - العملة / Currency (`currency_name`, M)
   - مزود البوابة / Gateway provider (store-wide mode only, M)
 - **Bank** (save «حفظ البنك / Save bank», M): اسم البنك / Bank name, رقم الآيبان / IBAN, هاتف البنك / Bank phone.
@@ -203,7 +203,7 @@ Cities, areas and fees. Not a settings screen, but the merchant may change them 
 - The licence card: reading the plan and state is allowed; «تحديث الحالة / Refresh status» is R (harmless); choosing a plan, checkout, sending a transfer receipt and cancelling a licence order are O. Detail: `staff-licence-security.md` §3.
 - [since 3.3.0] The About page also shows the release notes («ملاحظات الإصدار», «ما الجديد في الإصدار X») and the store management skill card (read only; `staff-licence-security.md` §2, §2b).
 - «التحقق من التحديثات / Check for updates» (R, harmless: it only reads) and «تحديث الآن / Update now» (O). Update now asks «تأكيد تطبيق التحديث الموقّع على هذا التثبيت؟» and is disabled unless the update is ready.
-- Release control (prepare, publish, promote, dev prepare, dev publish) is O; it appears only on the platform's own development install. Promote asks «اختبرت هذا الإصدار على كاردكوم وأوافق على إتاحته لجميع التثبيتات المستقرة المؤهلة». Never press these.
+- Release control (prepare, publish, dev prepare, dev publish) is O; it appears only on the platform's own development install. Publish makes a release available to every active store (each store still presses «تحديث الآن» itself); Promote to Stable is retired and no longer appears. Never press these.
 
 ## 13. Account security (O)
 
@@ -244,11 +244,11 @@ Forbidden unless the merchant gives an explicit order in the same message, namin
 3. Closing the store for maintenance («إغلاق المتجر للصيانة»): no confirmation, and new orders pause.
 4. Purging live chat («مسح الكل»): no confirmation, and every conversation is deleted.
 5. Disabling two-factor sign-in: no confirmation dialog.
-6. Removing the invoice logo (tick box, applied at Save; releases before NEXT-RELEASE only).
+6. Removing the invoice logo (tick box, applied at Save; releases before 3.5.0 only).
 7. Removing a store country with its «×» chip. It changes only the list, but the merchant should still decide it.
 8. [since 3.2.0] Switching a country's own contacts on or off (`pages-and-contacts.md` §3).
 9. [since 3.3.0] Switching a country's own texts (§2b), home page or slider (`sliders-banners.md` §3e) or assistant's store information (`ai-and-reports.md` §2b) on or off, or starting it.
-10. [since NEXT-RELEASE] Removing a Meta or Google verification code («إزالة الرمز», §5b): no confirmation, and the site may become unverified there.
+10. [since 3.5.0] Removing a Meta or Google verification code («إزالة الرمز», §5b): no confirmation, and the site may become unverified there.
 11. Any action listed as DANGER or outward-facing in another reference (orders, offers, delivery, digital codes, messaging, payments).
 
 ## 20. Rules for settings changes

@@ -20,9 +20,9 @@ Design changes are what every visitor sees. Before saving, tell the merchant wha
 
 [since 3.3.0] The home, header and footer sections and the announcement bar have a country picker (§4, §7; `settings-tree.md` §2b; `sliders-banners.md` §3e).
 
-The design sections appear in the Settings hub only while the active design has settings there (only `super` has). Opened directly under another design they show «لا توجد إعدادات في هذا القسم لتصميم متجرك الحالي.».
+The design sections appear in the Settings hub when the active design supports them. [since 3.7.1] This includes all five paid Pro designs. Earlier releases show them for Signature. Opening a section for a design without options shows «لا توجد إعدادات في هذا القسم لتصميم متجرك الحالي.».
 
-**The logo** is «أيقونة المتجر» on General settings. [since 3.2.0] It is also the browser-tab icon. [since NEXT-RELEASE] It is also the invoice logo.
+**The logo** is «أيقونة المتجر» on General settings. [since 3.2.0] It is also the browser-tab icon. [since 3.5.0] It is also the invoice logo.
 
 The header hint «الشعار نفسه يُرفع من صفحة الهوية البصرية.» is wrong: there is no logo field on the visual identity page.
 
@@ -34,6 +34,10 @@ One main form; nothing reaches the storefront until «حفظ التغييرات�
 
 ### 2a. Design library «مكتبة التصاميم» (badge «احترافي»)
 
+[since 3.7.1] Classic, Minimal, Boutique, Bold and Signature are marked «برو فقط / Pro only». All five require active paid Pro and support the advanced controls in §§2f–7. Glass is available on every plan, including trials. Each Pro preset uses its existing palette and saves its own design settings, including country-specific promotion and footer text. Home builder sections and product content stay with the store, including any home list it set up for an individual country.
+
+The plan column below describes earlier releases.
+
 | id | Arabic | English | Plan |
 |---|---|---|---|
 | glass | زجاجي | Glass | every plan (default) |
@@ -44,8 +48,8 @@ One main form; nothing reaches the storefront until «حفظ التغييرات�
 | super | تصميم فائق | Signature | **paid Pro only** («برو فقط»), not the trial |
 
 - Picking a card only fills that design's colours into the fields («تم تطبيق ألوان التصميم على الحقول أدناه. احفظ التغييرات لنشره على المتجر.») and resets the optional colour roles to automatic. Save publishes it.
-- Each design keeps its own settings: switching away from `super` and back keeps its header, footer and home.
-- Locked cards: «مكتبة التصاميم ضمن الباقة الاحترافية» or ««تصميم فائق» متاح في الباقة الاحترافية المدفوعة فقط», with «عرض الباقات» (plans: the merchant's step).
+- Switching designs keeps what the merchant saved. Check the effective design before editing an option.
+- Locked cards offer «عرض الباقات» (plans: the merchant's step).
 - If the plan lapses, the store shows the default design and keeps the saved choice («متجرك يعرض التصميم الافتراضي الآن…»).
 - Changing the design is a large visible change: only on the merchant's explicit order naming the design.
 
@@ -81,13 +85,16 @@ Switch «السماح للزوار بالنمط الليلي» (default on). On:
 
 Other errors: `invalid_design`, `design_requires_pro` «مكتبة التصاميم متاحة في الباقة الاحترافية…», `design_requires_pro_plan` ««تصميم فائق» متاح في الباقة الاحترافية المدفوعة فقط…». Success «تم حفظ الإعدادات.».
 
-### 2f. `super` only: «شكل «تصميم فائق»» (own «حفظ»)
+### 2f. Design appearance (own «حفظ»)
 
-- «زوايا العناصر»: «حادة», «ناعمة» (default), «دائرية».
+[since 3.7.1] «مظهر التصميم / Design appearance» is available on each paid Pro design. Earlier releases show «شكل «تصميم فائق»» only on Signature.
+
+- «زوايا العناصر»: «حادة», «ناعمة», «دائرية». The default depends on the active design.
 - «عرض المحتوى»: «قياسي» (1240 px, default), «عريض» (1440 px).
-- «خط العناوين العربية»: «نسخ» (default), «كوفي», «بسيط».
+- «خط العناوين العربية»: «نسخ», «كوفي», «بسيط». The default depends on the active design.
+- [since 3.7.2] On Boutique, «تفاصيل أنيق الأصلية / Original Boutique details» is off by default. Turn it on and save to show the card arches and the original footer styling. The store keeps its saved colors, card corner choice, content width, heading font, and footer settings.
 
-## 3. How `super` design groups save
+## 3. How advanced design groups save
 
 Each group is its own card with the tag «خاص بالتصميم الحالي» and its own «حفظ»; saving one group does not save the others. Success «تم حفظ إعدادات التصميم.». Saving needs the paid Pro plan; otherwise the card says «هذا التصميم يتطلب الباقة الاحترافية المدفوعة، لذلك لا يمكن حفظ إعداداته الآن.» and Save is off. Links accept a store path starting with `/` or a full `https://` address (500 characters).
 
@@ -112,9 +119,9 @@ Errors: `invalid_design_settings` «إحدى القيم غير صالحة. را�
 - **«عرض المنتج»**: «مكان الصور المصغّرة» («أسفل الصورة» default, «بجانب الصورة»); «عند الضغط على الصورة» («ملء الشاشة» default, «تكبير في مكانها»); «شريط الشراء الثابت» («متوقف», «الهاتف فقط» default, «الكمبيوتر فقط», «الكل»); «طيّ الوصف الطويل خلف «اقرأ المزيد»» (on).
 - **«صندوق العرض»** (only on products with an offer): «إظهار صندوق العرض» (off), «نص العرض» (160, one line, both languages), «لون الصندوق» («لون الشارة», «لون الروابط», «لون النجاح», «لون التنبيه»), «ما يُعرض من التوفير» («المبلغ والنسبة», «المبلغ فقط», «النسبة فقط», «بدون»).
 - **«مراجعات العملاء المكتوبة»**: «استقبال المراجعات المكتوبة وعرضها في صفحة المنتج» (on); «نشر المراجعات الجديدة»: «بعد موافقتي» (default) or «فوراً». The list «عرض المراجعات» has «نشر», «إخفاء», «حذف» per review: publishing or hiding a customer's review is R; deleting is R and DANGER. Never write a review yourself.
-- **«بطاقة المنتج»**: switches «إظهار نسبة الخصم على المنتجات المخفّضة», «إظهار الوسوم الترويجية (مثل «إصدار محدود»)», «إظهار العلامة التجارية», «إظهار التقييم عندما يكون للمنتج تقييمات» (all on); «زر «أضف إلى السلة»» («زر كامل», «أيقونة», «يظهر عند المرور»); «عرض صورة المنتج» («الصورة كاملة» default, «ملء المربع») — `[since NEXT-RELEASE]` this choice is gone: product pictures always fill their square edge to edge (cropped from the centre, never stretched), on the card and on the product page; tell the merchant to upload square pictures (1:1) so nothing important is cut; «وسم «جديد» تلقائياً لأحدث المنتجات» (0–48, 0 = off). The promo tags themselves are set on each product's edit page (text 24).
+- **«بطاقة المنتج»**: switches «إظهار نسبة الخصم على المنتجات المخفّضة», «إظهار الوسوم الترويجية (مثل «إصدار محدود»)», «إظهار العلامة التجارية», «إظهار التقييم عندما يكون للمنتج تقييمات» (all on); «زر «أضف إلى السلة»» («زر كامل», «أيقونة», «يظهر عند المرور»); «عرض صورة المنتج» («الصورة كاملة» default, «ملء المربع») — `[since 3.5.0]` this choice is gone: product pictures always fill their square edge to edge (cropped from the centre, never stretched), on the card and on the product page; tell the merchant to upload square pictures (1:1) so nothing important is cut; «وسم «جديد» تلقائياً لأحدث المنتجات» (0–48, 0 = off). The promo tags themselves are set on each product's edit page (text 24).
 
-The product edit page under `super` also has «الوصف المفصّل» (long description).
+The product edit page also has «الوصف المفصّل» (long description) for Signature and [since 3.7.1] for all five paid Pro designs.
 
 ## 6. Catalogue, cart and home options
 
@@ -122,16 +129,16 @@ The product edit page under `super` also has «الوصف المفصّل» (long
 - **«صور التصنيفات»**: see `sliders-banners.md` §4.
 - **Cart «السلة وإتمام الطلب»**: «عرض اقتراحات المنتجات في صفحة السلة» (on; suggestions must also be on in General settings «اقتراحات المنتجات»); «تلميح ملاحظة الطلب» (160, one line). Prices, fees, payment methods and order rules do not change here.
 - **Home page options**: «المسافة بين الأقسام» and «محاذاة العناوين» (`sliders-banners.md` §3a).
-- [since 3.3.0] They are one for every country («تباعد الأقسام ومحاذاة العناوين واحدة في كل الدول؛ عدّلها من «عام».»).
+- [since 3.7.1] A multi-country store opens the main country in the home editor and shows only country tabs. Use the separate «تعديل الصفحة المشتركة / Edit the shared home page» action for the blocks inherited by countries without their own home and for the spacing and alignment used across markets. A one-country store has these controls in its usual editor.
 
 ## 7. Footer (`/design/footer`)
 
 **«معلومات التذييل»**: «السطر الرئيسي» (80; empty = store name), «نبذة قصيرة» (300), «إظهار أيقونات وسائل التواصل (من صفحة وسائل التواصل)» (on), «روابط تطبيق المتجر» (App Store and Google Play, `https://` only), «طرق الدفع الظاهرة»: «الدفع بالبطاقة», «الدفع عند الاستلام», «التحويل البنكي» (on; a method shows only while it is on in the payment settings), «إظهار Visa», «إظهار Mastercard», «إظهار Apple Pay», «إظهار Google Pay» (off; only while online payment is on), «رقم السجل التجاري» (40; empty hides it). Show only payment marks the store really accepts.
 
-**«أعمدة الروابط»**: up to 4 columns of up to 8 links; each column «عنوان العمود» (40) and «محتوى العمود»: «روابط تكتبها» or «صفحات المتجر». With no column, a column of the store pages shows.
+**«أعمدة الروابط»**: up to 4 columns of up to 8 links; each column «عنوان العمود» (40) and «محتوى العمود»: «روابط تكتبها» or «صفحات المتجر». With no column, a column of the store pages shows. [since 3.7.1] The first automatic page column lists every eligible published store page. The limit of eight applies to links entered by hand.
 
 [since 3.3.0] **Per country** (two or more countries served; mechanics in `settings-tree.md` §2b): a country picker sits at the top; `?country=KW` shows the cards «معلومات التذييل في {c}» / "Footer details in {c}" and «أعمدة الروابط في {c}» / "Link columns in {c}", each with its own switch «نص خاص بهذه الدولة» and «حفظ». Text fields (main line, short description, app links, commercial registration number, link columns) start empty; the payment marks and «إظهار أيقونات وسائل التواصل» start as the general ones. An empty main line still shows the store name. The copyright line is not per country (fixed platform text).
 
 ## 8. Other designs
 
-Under Glass, Classic, Minimal, Boutique and Bold, only §2 applies, plus General settings (home sections order «واجهة المتجر», announcement bar) and the Sliders screen.
+Under Glass, use the colours and design picker in §2, General settings (home sections order «واجهة المتجر», announcement bar) and the Sliders screen. On earlier releases this also applied to Classic, Minimal, Boutique and Bold.

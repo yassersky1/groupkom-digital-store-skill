@@ -5,7 +5,7 @@ description: Operate a merchant's store on the Store-platform-core platform (Gro
 
 # Store control panel (Store-platform-core)
 
-> **Skill version 2.13.0** (2026-12-14). Always work from the newest version of this skill, taken from its original source, https://github.com/yassersky1/groupkom-digital-store-skill : check it at the start of every session and drop any older copy. If the panel still differs from the newest skill, the panel wins: stop, report, ask.
+> **Skill version 2.23.0** (2026-12-19). Use the newest copy from https://github.com/yassersky1/groupkom-digital-store-skill each session. Drop older copies. If the panel differs, stop, report, ask.
 
 Work in the store's control panel as the merchant would: through the browser, screen by screen, in Arabic and English. Read this file whole, then only the reference the task needs.
 
@@ -92,22 +92,32 @@ In the merchant's language (Arabic unless they wrote otherwise), short: what was
 
 ### Releases
 
-A heading, bullet or row that starts with `[since 3.2.0]`, `[since 3.3.0]` or `[since NEXT-RELEASE]` describes something that exists only from that release on.
+A bracketed release marker, such as `[since 3.3.0]`, gives the first documented release for a feature. `NEXT-RELEASE` means the release after the latest published one.
 
 | Release | What it added for an agent |
 |---|---|
 | 3.1.3 | older release; the baseline of this skill |
 | 3.2.0 (source `12b18d0`) | contact channels per country; «أيقونة المتجر» as the browser-tab icon |
 | 3.3.0 (source `1d8a815`) | coupons redeemed at checkout (switch «كوبونات الخصم»), with countries per coupon; free text per country; offers per country; home page and slider per country; the assistant's store information per country; release notes on «حول»; the skill card on «حول»; «المتواجدون الآن» working on installed stores |
-| NEXT-RELEASE (the release after 3.3.0) | «استقبال الطلبات من الموقع» switch on the orders page; disk space (used, free, low-space warning) in the dashboard's «معلومات النظام»; new-order WhatsApp alert in Arabic and English, ending with where to find the order (no WhatsApp message carries a link), 20–30 s apart; an ended order gives its stock back, and a reopen can be refused for lack of stock; the customer can cancel his own order (notice on the order, WhatsApp alert, refunds by hand); an unpaid online order is cancelled by itself after 24 hours; the «دفعة تحتاج مراجعة» notice; a customer deletes his own account from the website («Deleted User» in the customers list); live chat text only, Enter sends a reply, the customer's app notification on a store reply; invoice logo = «أيقونة المتجر»; bank transfer, cash on delivery and bank account per other market; wallet transfer per market; two-banner sizes, the wide banner's video touch option, banner links without a description; `super`: pictures fill their square, full-width slideshow; panel new-order alert, red count next to «الطلبات»; staff alerts per market; Meta and Google site-verification codes («التسويق والتحقق») |
+| 3.4.0 – 3.4.2 | Order intake and disk space; stock returns, customer cancellation and expiry of unpaid orders |
+| 3.5.0 – 3.6.0 | Per-country payments and alert recipients; order alerts, catalogue links, live chat, app accounts and site verification |
+| 3.7.1 – 3.7.2 | Advanced paid Pro designs and country home editors; original Boutique details |
+| 3.8.1 | Account Security groups expandable settings under login notifications; email continues when WhatsApp is off |
+| NEXT-RELEASE | Reserved for changes after the latest published release |
 
-Read the installed version on «حول» → «الإصدار المثبّت». A screen, field or rule marked with a release newer than the store's does not exist there yet: do not look for it; tell the merchant the store needs an update.
+Check «حول» → «الإصدار المثبّت». If a feature needs a newer release, tell the merchant an update is needed.
 
 ## Changelog
 
-- **2.13.0** (2026-12-14): minor, `[since NEXT-RELEASE]`: merchant-only creation of an independent mobile app account when enabled (Account security); WhatsApp messages carry no links, alerts end with where to go, WhatsApp password reset sends a code (`messaging-and-mail.md` §1b).
-- **2.12.0** (2026-12-14): minor, `[since NEXT-RELEASE]`: «التسويق والتحقق / Marketing & verification» (`/admin/settings/marketing`): the Meta and Google Search Console site-verification codes; codes only, no tracking; save M, remove R (`settings-tree.md` §1, §5b, §19, §20).
+- **2.23.0** (2026-12-19) [since 3.8.1] — Login notifications and expandable settings in Account Security.
+- **2.22.0** (2026-12-19) [since 3.8.1] — Login notifications in Account security with an optional WhatsApp channel.
+- **2.21.0** (2026-12-16) [since 3.7.2] — Optional original Boutique details.
+- **2.20.0** (2026-12-16) [since 3.7.1] — Shared home editing and complete automatic footer links.
+- **2.19.0** (2026-12-16) [since 3.7.1] — Advanced editing for all paid Pro designs (`design.md`).
+- **2.18.0** (2026-12-16) [since 3.7.1] — The Signature home editor opens the main country and shows only the country tabs when the store serves multiple countries (`reference/sliders-banners.md` §3).
+- **2.17.1** (2026-12-15): patch, correction: the app account («حساب تطبيق الإدارة») needs no enablement, only a store registered with Groupkom; wrong-password slowdown; owner recovery disables it (`reference/staff-licence-security.md`).
+- **2.17.0** (2026-12-15): minor, `[since 3.6.0]`: a catalogue link on the home blocks opens the catalogue in the visitor's language; save one link; other links open as saved (`sliders-banners.md` §3c).
 - **2.0.2** (2026-11-30): always the newest skill from its original source; drop older copies (§6).
 - **2.0.1** (2026-11-30): first form of the newer-skill check; 2.0.x matches release 3.2.0.
-- **2.0.0** (2026-11-30): the skill now covers the whole control panel, not only product entry (major: the scope, the trigger description and the hard rules changed). Added eleven references and the classes M / R / O (`settings-tree.md`); many labels and rules corrected from the source.
-- Older entries (1.x, 2.1.0 to 2.11.0): `reference/changelog.md`.
+- **2.0.0** (2026-11-30): the skill covers the whole control panel, not only product entry (major). Eleven references and the classes M / R / O (`settings-tree.md`) added.
+- Older entries (1.x, 2.1.0 to 2.16.1): `reference/changelog.md`.
